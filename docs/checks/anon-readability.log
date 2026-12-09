@@ -1,27 +1,44 @@
 # 匿名可读性核对：未登录状态从 codeload 下载公开仓库 tarball，解包后核对文件数与关键文件 sha256
 # 命令：node <核对脚本>  （等价于 curl -L https://codeload.github.com/liaoyuqing/clawhunt-2847-mini-e2e-runner/tar.gz/refs/heads/main | tar xz）
 # URL: https://codeload.github.com/liaoyuqing/clawhunt-2847-mini-e2e-runner/tar.gz/refs/heads/main
-# 时间: 2026-12-09T17:18:18.109Z
-# HTTP 200，下载 128100 字节，解包后文件数 70（根目录 clawhunt-2847-mini-e2e-runner-main/）
+# 时间: 2026-12-09T17:51:37.821Z
+# HTTP 200，下载 141780 字节，解包后文件数 92（根目录 clawhunt-2847-mini-e2e-runner-main/）
 # 说明：本日志文件自身不参与下文 sha256 比对，其余文件与仓库工作副本逐字节一致
 # 文件清单：
 #   .github/workflows/mini-e2e.yml
 #   .github/workflows/mini-nightly-summary.yml
 #   .gitignore
 #   README.md
+#   artifacts/latest/preflight.json
+#   artifacts/latest/run-record.json
+#   artifacts/negative-stub/junit.xml
+#   artifacts/offline/jest.log
+#   artifacts/offline/junit.xml
+#   artifacts/offline/preflight.json
+#   artifacts/offline/run-record.json
+#   artifacts/offline/screenshots/member-card.png
+#   artifacts/offline/screenshots/negative-mismatch-1796838085529.png
+#   artifacts/screenshots/negative-mismatch-1796838085529.png
 #   docs/checks/ac2-job-login-expired.log
 #   docs/checks/ac2-login-expired.log
 #   docs/checks/ac2-port-closed.log
 #   docs/checks/ac3-offline-summary.log
 #   docs/checks/anon-readability.log
 #   docs/checks/e2e-run.log
+#   docs/checks/inject-diff.log
 #   docs/checks/junit-evidence.log
 #   docs/checks/negative-failure.log
+#   docs/checks/offline-e2e.log
 #   docs/checks/preflight-ok.log
 #   docs/checks/summary-passed.log
 #   docs/checks/unit-tests.log
 #   docs/evidence/jest.log
 #   docs/evidence/junit.xml
+#   docs/evidence/offline-fail/junit.xml
+#   docs/evidence/offline-fail/screenshots/negative-mismatch.png
+#   docs/evidence/offline-pass/junit.xml
+#   docs/evidence/offline-pass/run-record.json
+#   docs/evidence/offline-pass/screenshots/member-card.png
 #   docs/evidence/preflight.json
 #   docs/evidence/run-record.json
 #   docs/evidence/screenshots/negative-mismatch-1796830376455.png
@@ -29,6 +46,8 @@
 #   e2e/helpers/teardown.js
 #   e2e/jest.config.cjs
 #   e2e/jest.negative.config.cjs
+#   e2e/jest.negative.stub.config.cjs
+#   e2e/jest.stub.config.cjs
 #   e2e/negative/failure-capture.test.js
 #   e2e/specs/01-home.test.js
 #   e2e/specs/02-member.test.js
@@ -37,6 +56,7 @@
 #   miniprogram/app.json
 #   miniprogram/app.wxss
 #   miniprogram/config/env.fallback.js
+#   miniprogram/config/env.js
 #   miniprogram/mock/data.js
 #   miniprogram/pages/index/index.js
 #   miniprogram/pages/index/index.json
@@ -62,10 +82,12 @@
 #   scripts/preflight.mjs
 #   scripts/run-mini-e2e.mjs
 #   scripts/show-results.mjs
+#   scripts/stub-evidence.mjs
 #   scripts/summary.mjs
 #   tests/fixtures/fake-devtools/README.md
 #   tests/fixtures/fake-devtools/fake-cli.bat
 #   tests/fixtures/fake-devtools/fake-cli.js
+#   tests/fixtures/mock-automator/index.js
 #   tests/fixtures/summary/blocked/run-record.json
 #   tests/fixtures/summary/failed/junit.xml
 #   tests/fixtures/summary/failed/run-record.json
@@ -76,12 +98,12 @@
 #   tests/fixtures/summary/stale/run-record.json
 #   tests/unit/summary.test.mjs
 # 关键文件 sha256（前 16 位）：
-#   scripts/preflight.mjs                      仓库=4862c4c0227f3ba1 tar=4862c4c0227f3ba1 ok
+#   scripts/preflight.mjs                      仓库=b79ea84e1a782e7f tar=b79ea84e1a782e7f ok
 #   scripts/inject-env.mjs                     仓库=3f4f73ec38f5bd04 tar=3f4f73ec38f5bd04 ok
-#   scripts/run-mini-e2e.mjs                   仓库=4b4cef6edc452850 tar=4b4cef6edc452850 ok
+#   scripts/run-mini-e2e.mjs                   仓库=435a693f4067298a tar=435a693f4067298a ok
 #   scripts/summary.mjs                        仓库=ffa9a4d4d31df496 tar=ffa9a4d4d31df496 ok
 #   .github/workflows/mini-e2e.yml             仓库=39589d9d782e4832 tar=39589d9d782e4832 ok
 #   .github/workflows/mini-nightly-summary.yml 仓库=42beb71a51ec3713 tar=42beb71a51ec3713 ok
-#   README.md                                  仓库=116ea44c68427eb3 tar=116ea44c68427eb3 ok
+#   README.md                                  仓库=f5ea069ee9f9d1e3 tar=f5ea069ee9f9d1e3 ok
 #   docs/evidence/junit.xml                    仓库=e645f7b691a5ff22 tar=e645f7b691a5ff22 ok
 # 结论: PASS 匿名可读，文件数一致，关键文件 sha256 全部一致
