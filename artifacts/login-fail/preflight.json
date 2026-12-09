@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "checkedAt": "2026-12-09T15:33:01.239Z",
+  "project": "E:\\AI接单\\Clawhunt\\delivery\\work\\2847\\repo\\miniprogram",
+  "autoPort": 9421,
+  "servicePort": 10086,
+  "cli": "E:\\AI接单\\Clawhunt\\delivery\\work\\2847\\repo\\tests\\fixtures\\fake-devtools\\fake-cli.bat",
+  "launchAttempted": false,
+  "login": false,
+  "code": 5,
+  "reason": "微信开发者工具登录态失效（cli islogin 返回 login=false）",
+  "detail": "请重新扫码登录后重跑；{\"login\":false} | - initialize | √ islogin"
+}

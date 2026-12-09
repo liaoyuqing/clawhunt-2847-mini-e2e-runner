@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-09T15:32:21.669Z",
+  "project": "E:\\AI接单\\Clawhunt\\delivery\\work\\2847\\repo\\miniprogram",
+  "autoPort": 9421,
+  "servicePort": 10086,
+  "cli": "E:\\微信web开发者工具\\cli.bat",
+  "launchAttempted": false,
+  "login": true,
+  "code": 0,
+  "reason": "执行机就绪：CLI 可用、端口监听、登录态有效",
+  "detail": ""
+}

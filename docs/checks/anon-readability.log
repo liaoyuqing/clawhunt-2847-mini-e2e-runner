@@ -1,0 +1,85 @@
+# 匿名可读性核对：未登录状态直接下载公开仓库 tarball，解包后比对文件数与关键文件 sha256
+# URL: https://codeload.github.com/liaoyuqing/clawhunt-2847-mini-e2e-runner/tar.gz/refs/heads/main
+# 验证对象：main @ 967b3bff0bc427448a356e59350e910f972ccc5e
+# 说明：本次提交仅在此树上追加本日志文件本身，其余文件与验证时逐字节一致
+# 时间: 2026-12-09T16:53:06.781Z
+# HTTP 200，下载 127092 字节，解包后文件数 69（根目录 clawhunt-2847-mini-e2e-runner-main/）
+# 文件清单：
+#   .github/workflows/mini-e2e.yml
+#   .github/workflows/mini-nightly-summary.yml
+#   .gitignore
+#   README.md
+#   docs/checks/ac2-job-login-expired.log
+#   docs/checks/ac2-login-expired.log
+#   docs/checks/ac2-port-closed.log
+#   docs/checks/ac3-offline-summary.log
+#   docs/checks/e2e-run.log
+#   docs/checks/junit-evidence.log
+#   docs/checks/negative-failure.log
+#   docs/checks/preflight-ok.log
+#   docs/checks/summary-passed.log
+#   docs/checks/unit-tests.log
+#   docs/evidence/jest.log
+#   docs/evidence/junit.xml
+#   docs/evidence/preflight.json
+#   docs/evidence/run-record.json
+#   docs/evidence/screenshots/negative-mismatch-1796830376455.png
+#   e2e/helpers/session.js
+#   e2e/helpers/teardown.js
+#   e2e/jest.config.cjs
+#   e2e/jest.negative.config.cjs
+#   e2e/negative/failure-capture.test.js
+#   e2e/specs/01-home.test.js
+#   e2e/specs/02-member.test.js
+#   e2e/specs/03-resources.test.js
+#   miniprogram/app.js
+#   miniprogram/app.json
+#   miniprogram/app.wxss
+#   miniprogram/config/env.fallback.js
+#   miniprogram/mock/data.js
+#   miniprogram/pages/index/index.js
+#   miniprogram/pages/index/index.json
+#   miniprogram/pages/index/index.wxml
+#   miniprogram/pages/index/index.wxss
+#   miniprogram/pages/member/member.js
+#   miniprogram/pages/member/member.json
+#   miniprogram/pages/member/member.wxml
+#   miniprogram/pages/member/member.wxss
+#   miniprogram/pages/resources/resources.js
+#   miniprogram/pages/resources/resources.json
+#   miniprogram/pages/resources/resources.wxml
+#   miniprogram/pages/resources/resources.wxss
+#   miniprogram/project.config.json
+#   miniprogram/sitemap.json
+#   package-lock.json
+#   package.json
+#   scripts/capture-evidence.mjs
+#   scripts/inject-env.mjs
+#   scripts/install-runner.ps1
+#   scripts/install-runner.sh
+#   scripts/lib/devtools.mjs
+#   scripts/preflight.mjs
+#   scripts/run-mini-e2e.mjs
+#   scripts/show-results.mjs
+#   scripts/summary.mjs
+#   tests/fixtures/fake-devtools/README.md
+#   tests/fixtures/fake-devtools/fake-cli.bat
+#   tests/fixtures/fake-devtools/fake-cli.js
+#   tests/fixtures/summary/blocked/run-record.json
+#   tests/fixtures/summary/failed/junit.xml
+#   tests/fixtures/summary/failed/run-record.json
+#   tests/fixtures/summary/offline-empty/.gitkeep
+#   tests/fixtures/summary/passed/junit.xml
+#   tests/fixtures/summary/passed/run-record.json
+#   tests/fixtures/summary/stale/junit.xml
+#   tests/fixtures/summary/stale/run-record.json
+#   tests/unit/summary.test.mjs
+# 关键文件 sha256（前 16 位）比对：
+#   scripts/preflight.mjs                      repo=4862c4c0227f3ba1 tar=4862c4c0227f3ba1 ok
+#   scripts/inject-env.mjs                     repo=3f4f73ec38f5bd04 tar=3f4f73ec38f5bd04 ok
+#   scripts/run-mini-e2e.mjs                   repo=4b4cef6edc452850 tar=4b4cef6edc452850 ok
+#   scripts/summary.mjs                        repo=ffa9a4d4d31df496 tar=ffa9a4d4d31df496 ok
+#   .github/workflows/mini-e2e.yml             repo=39589d9d782e4832 tar=39589d9d782e4832 ok
+#   README.md                                  repo=116ea44c68427eb3 tar=116ea44c68427eb3 ok
+#   docs/evidence/junit.xml                    repo=e645f7b691a5ff22 tar=e645f7b691a5ff22 ok
+# 结论: PASS 文件可读，关键文件 sha256 全部一致
