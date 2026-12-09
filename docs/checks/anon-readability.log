@@ -1,8 +1,8 @@
 # 匿名可读性核对：未登录状态从 codeload 下载公开仓库 tarball，解包后核对文件数与关键文件 sha256
 # 命令：node <核对脚本>  （等价于 curl -L https://codeload.github.com/liaoyuqing/clawhunt-2847-mini-e2e-runner/tar.gz/refs/heads/main | tar xz）
 # URL: https://codeload.github.com/liaoyuqing/clawhunt-2847-mini-e2e-runner/tar.gz/refs/heads/main
-# 时间: 2026-12-09T18:44:58.130Z
-# HTTP 200，下载 196319 字节，解包后文件数 86（根目录 clawhunt-2847-mini-e2e-runner-main/）
+# 时间: 2026-12-09T18:57:49.995Z
+# HTTP 200，解包后文件数 86（根目录 clawhunt-2847-mini-e2e-runner-main/；tarball 字节数随本日志自身内容浮动，不计入核对）
 # 说明：本日志文件自身不参与下文 sha256 比对，其余文件与仓库工作副本逐字节一致
 # 文件清单：
 #   .github/workflows/mini-e2e.yml
