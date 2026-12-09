@@ -1,0 +1,61 @@
+# 离线端到端证据（stub 驱动）：门禁 → 注入 → Jest → JUnit + 截图，全程不需要开发者工具
+# 时间：2026-12-09T17:41:18.605Z
+
+$ npm run e2e:offline   (= node scripts/run-mini-e2e.mjs --driver=stub)
+[preflight] PASS exit=0 执行机就绪：CLI 可用、端口监听、登录态有效
+[preflight] {"ok":true,"checkedAt":"2026-12-09T17:41:18.826Z","project":"<repo>\\miniprogram","autoPort":9421,"servicePort":10086,"cli":"<repo>\\tests\\fixtures\\fake-devtools\\fake-cli.bat","launchAttempted":false,"login":true,"code":0,"reason":"执行机就绪：CLI 可用、端口监听、登录态有效","detail":"","portProbe":"skipped"}
+[inject] 写入 miniprogram\config\env.js（213 字节，sha256:bda9129e3ee0530a）
+[inject] envName=test apiBase=https://api-test.member-space-demo.invalid/v1 runTag=stub-20261210-a1
+[stub] 页面 /pages/member/member 渲染正常，会员卡号 M-000123，截图已写入 artifacts\offline\screenshots\member-card.png
+[mini-e2e] PASS 用例=9 失败=0 跳过=0 截图=0 exit=0
+[mini-e2e] JUnit XML：artifacts\offline\junit.xml
+# exit=0
+
+# 产物：
+#   artifacts/offline/junit.xml  1723 字节
+#   artifacts/offline/run-record.json  1268 字节
+#   artifacts/offline/screenshots/member-card.png  7988 字节
+
+$ npx jest --config e2e/jest.negative.stub.config.cjs --runInBand --ci   (故意断言不符，验证失败截图)
+  console.log
+    [evidence] 失败截图已保存：artifacts\screenshots\negative-mismatch-1796838085529.png
+
+      at log (e2e/helpers/session.js:42:13)
+
+FAIL e2e/negative/failure-capture.test.js
+  反向对照 · 失败取证
+    × 故意与页面文本不符，应产生失败截图 (432 ms)
+
+  ● 反向对照 · 失败取证 › 故意与页面文本不符，应产生失败截图
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "这个标题不存在"
+    Received: "会员空间平台"
+
+       8 |     await step("negative-mismatch", async () => {
+       9 |       const title = await (await page.$(".h1")).text();
+    > 10 |       expect(title).toBe("这个标题不存在");
+         |                     ^
+      11 |     });
+      12 |   });
+      13 | });
+
+      at toBe (e2e/negative/failure-capture.test.js:10:21)
+      at step (e2e/helpers/session.js:53:12)
+      at Object.<anonymous> (e2e/negative/failure-capture.test.js:8:5)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.689 s, estimated 1 s
+Ran all test suites.
+# exit=1
+
+# 失败产物：
+#   artifacts/negative-stub/junit.xml  932 字节
+#   artifacts/screenshots/negative-mismatch-1796838085529.png  7988 字节
+
+# PNG 头校验（真实 PNG，不是空文件）：
+#   artifacts/offline/screenshots/member-card.png  magic=89504e470d0a1a0a  width=320  height=200
+#   artifacts/screenshots/negative-mismatch-1796838085529.png  magic=89504e470d0a1a0a  width=320  height=200

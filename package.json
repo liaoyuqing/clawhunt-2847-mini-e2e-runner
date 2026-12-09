@@ -7,6 +7,7 @@
     "preflight": "node scripts/preflight.mjs",
     "inject": "node scripts/inject-env.mjs",
     "e2e": "node scripts/run-mini-e2e.mjs",
+    "e2e:offline": "node scripts/run-mini-e2e.mjs --driver=stub",
     "summary": "node scripts/summary.mjs --input artifacts/latest"
   },
   "devDependencies": {

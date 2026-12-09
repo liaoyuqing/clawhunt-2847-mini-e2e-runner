@@ -57,7 +57,11 @@ result.cli = cli;
 result.servicePort = readServicePort();
 
 // 2) 端口：自动化端口已监听则不重复启动；未监听时按策略拉起开发者工具
-let autoOpen = await probePort("127.0.0.1", autoPort);
+// --skip-port-probe 只给离线复现用（没有开发者工具进程时端口必然不通），此时端口一项记为 skipped，
+// 登录态仍以 CLI 的明确返回为准，不放松。
+const skipPortProbe = flag("--skip-port-probe") || process.env.WX_SKIP_PORT_PROBE === "1";
+let autoOpen = skipPortProbe ? true : await probePort("127.0.0.1", autoPort);
+result.portProbe = skipPortProbe ? "skipped" : "tcp";
 if (!autoOpen) {
   if (noLaunch) {
     finish(4, `微信开发者工具服务端口未开启（自动化端口 ${autoPort} 未监听，且本次禁止自动拉起）`,

@@ -1,0 +1,48 @@
+{
+  "suite": "mini-e2e",
+  "runner": "WIN-CSK7PM8R800",
+  "labels": "mini-e2e",
+  "autoPort": 9421,
+  "project": "miniprogram",
+  "startedAt": "2026-12-09T17:44:07.747Z",
+  "finishedAt": "2026-12-09T17:44:18.149Z",
+  "durationSeconds": 10.4,
+  "status": "passed",
+  "mode": "offline-stub",
+  "driver": "stub",
+  "gate": {
+    "ok": true,
+    "checkedAt": "2026-12-09T17:44:08.297Z",
+    "project": "E:\\AI接单\\Clawhunt\\delivery\\work\\2847\\repo\\miniprogram",
+    "autoPort": 9421,
+    "servicePort": 10086,
+    "cli": "E:\\AI接单\\Clawhunt\\delivery\\work\\2847\\repo\\tests\\fixtures\\fake-devtools\\fake-cli.bat",
+    "launchAttempted": false,
+    "login": true,
+    "code": 0,
+    "reason": "执行机就绪：CLI 可用、端口监听、登录态有效",
+    "detail": "",
+    "portProbe": "skipped"
+  },
+  "injection": {
+    "envName": "test",
+    "apiBase": "https://api-test.member-space-demo.invalid/v1",
+    "runTag": "stub-20261210-a1"
+  },
+  "jest": {
+    "exitCode": 0,
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time": 3.871,
+    "screenshots": 1
+  },
+  "reason": "",
+  "evidenceScreenshot": {
+    "file": "artifacts\\offline\\screenshots\\member-card.png",
+    "bytes": 7988
+  },
+  "exitCode": 0,
+  "commit": null
+}

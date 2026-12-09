@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="mini-e2e-stub" tests="9" failures="0" errors="0" time="3.74">
+  <testsuite name="首页 · 会员空间概览" errors="0" failures="0" skipped="0" timestamp="2026-12-09T17:41:19" time="1.44" tests="3">
+    <testcase classname="e2e\specs\01-home.test.js" name="首页渲染标题与两处空间" time="0.002">
+    </testcase>
+    <testcase classname="e2e\specs\01-home.test.js" name="构建注入的测试环境地址显示在页面上" time="0">
+    </testcase>
+    <testcase classname="e2e\specs\01-home.test.js" name="点击「查看会员卡」跳转到会员卡页" time="0.807">
+    </testcase>
+  </testsuite>
+  <testsuite name="资源对接" errors="0" failures="0" skipped="0" timestamp="2026-12-09T17:41:21" time="1.26" tests="3">
+    <testcase classname="e2e\specs\03-resources.test.js" name="默认展示三条资源需求" time="0">
+    </testcase>
+    <testcase classname="e2e\specs\03-resources.test.js" name="按「供应链」筛选后只剩一条" time="0.406">
+    </testcase>
+    <testcase classname="e2e\specs\03-resources.test.js" name="筛选无数据的分类时展示空态" time="0.407">
+    </testcase>
+  </testsuite>
+  <testsuite name="会员卡" errors="0" failures="0" skipped="0" timestamp="2026-12-09T17:41:22" time="0.991" tests="3">
+    <testcase classname="e2e\specs\02-member.test.js" name="会员卡号、姓名与等级正确展示" time="0">
+    </testcase>
+    <testcase classname="e2e\specs\02-member.test.js" name="三项会员权益全部渲染" time="0">
+    </testcase>
+    <testcase classname="e2e\specs\02-member.test.js" name="点击续期后出现提交提示" time="0.501">
+    </testcase>
+  </testsuite>
+</testsuites>

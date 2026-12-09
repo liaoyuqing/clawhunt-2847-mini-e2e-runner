@@ -138,6 +138,32 @@ node node_modules/jest/bin/jest.js --config e2e/jest.negative.config.cjs --runIn
 `{"login":false}`，走的是同一份 `scripts/preflight.mjs` 判定代码与同一条 job 链路；替身不启动
 开发者工具、不写端口文件。真实执行机上把 `WX_DEVTOOLS_CLI` 去掉即回到真 CLI。
 
+## 6.1 离线复现（不需要开发者工具）
+
+没有装开发者工具、没有登录态的机器（评审、CI 之外的沙箱）也能跑通同一条 job 入口：
+
+```powershell
+$env:MINI_API_BASE = "https://api-test.member-space-demo.invalid/v1"
+$env:FAKE_LOGIN = "1"                    # 受控 CLI 替身返回 {"login":true}
+npm run e2e:offline                      # = node scripts/run-mini-e2e.mjs --driver=stub
+```
+
+它与真实运行的差别只有两处，都在 fixtures 里、不改用例：
+
+| 层 | 真实运行 | 离线复现 |
+| --- | --- | --- |
+| 开发者工具进程 | cli.bat + IDE + 已登录账号 | `tests/fixtures/fake-devtools` 受控 CLI（islogin/auto）+ 端口探测记为 skipped |
+| automator | 连 ws://127.0.0.1:9421 | `jest.stub.config.cjs` 把 `miniprogram-automator` 映射到 `tests/fixtures/mock-automator`（固定页面模型） |
+
+门禁、注入、Jest 用例、JUnit 报告、截图、run-record 都是同一份代码，只有驱动层被替换：
+
+- 通过记录：`docs/evidence/offline-pass/`（JUnit 9 用例、`run-record.json`、`screenshots/member-card.png` 7988 字节 / 320x200 真 PNG）
+- 失败记录：`docs/evidence/offline-fail/`（1 failed、exit 1、失败截图同为 7988 字节）
+- 注入证据：`docs/checks/inject-diff.log`（注入前无 env.js、注入后 213 字节、业务源码 `git status` 为空）
+- 原始日志：`docs/checks/offline-e2e.log`
+
+stub 覆盖「页面渲染结果」这一层，不覆盖真机上的端口、登录态与渲染差异——这三类断言仍须在装了开发者工具的执行机上跑 `npm run e2e`。
+
 ## 7. 实测结果（本机 Windows，Node 20 为 workflow 指定版本；实测机为 v26.13.1）
 
 | 项 | 实测值 | 证据 |
@@ -151,6 +177,7 @@ node node_modules/jest/bin/jest.js --config e2e/jest.negative.config.cjs --runIn
 | 端口未开启 | exit=4 | `docs/checks/ac2-port-closed.log` |
 | 离线汇总 | `未执行`，exit=2 | `docs/checks/ac3-offline-summary.log` |
 | 汇总单元测试 | 5 通过 0 失败 | `docs/checks/unit-tests.log` |
+| 离线端到端（stub 驱动） | 9 通过 0 失败，JUnit 9 用例，截图 7988 字节 | `docs/checks/offline-e2e.log`、`docs/evidence/offline-pass/` |
 
 日志中的本机绝对路径统一脱敏为 `<repo>`，命令行、时间戳与输出其余内容未改。
 

@@ -1,0 +1,28 @@
+# 构建注入证据：注入前后对比（业务源码零改动）
+# 时间：2026-12-09T17:41:39.328Z
+
+$ test -e miniprogram/config/env.js  →  不存在（尚未注入，app.js 走 config/env.fallback.js）
+
+$ node scripts/inject-env.mjs
+[inject] 写入 miniprogram\config\env.js（213 字节，sha256:bda9129e3ee0530a）
+[inject] envName=test apiBase=https://api-test.member-space-demo.invalid/v1 runTag=stub-20261210-a1
+# exit=0
+
+生成文件 miniprogram/config/env.js（213 字节）：
+---8<---
+// 由 scripts/inject-env.mjs 生成，请勿手改（构建产物，不入库）
+module.exports = {
+  envName: "test",
+  apiBase: "https://api-test.member-space-demo.invalid/v1",
+  runTag: "stub-20261210-a1",
+};
+---8<---
+
+$ git check-ignore -v miniprogram/config/env.js
+.gitignore:3:miniprogram/config/env.js	miniprogram/config/env.js
+
+$ git status --porcelain -- miniprogram   （业务代码是否被改动）
+(空：页面/逻辑源码未改动，只有被忽略的生成文件)
+
+$ git grep -n api-test.member-space-demo -- miniprogram   （接口地址是否写进业务代码）
+(空：源码里没有写死的测试环境地址)

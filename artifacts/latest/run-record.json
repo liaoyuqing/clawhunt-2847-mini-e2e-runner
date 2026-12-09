@@ -1,0 +1,30 @@
+{
+  "suite": "mini-e2e",
+  "runner": "WIN-CSK7PM8R800",
+  "labels": "mini-e2e",
+  "autoPort": 9421,
+  "project": "miniprogram",
+  "startedAt": "2026-12-09T17:39:44.855Z",
+  "finishedAt": "2026-12-09T17:39:45.049Z",
+  "durationSeconds": 0.2,
+  "status": "blocked",
+  "mode": "devtools",
+  "driver": "devtools",
+  "gate": {
+    "ok": false,
+    "checkedAt": "2026-12-09T17:39:44.973Z",
+    "project": "E:\\AI接单\\Clawhunt\\delivery\\work\\2847\\repo\\miniprogram",
+    "autoPort": 9421,
+    "servicePort": null,
+    "cli": null,
+    "launchAttempted": false,
+    "login": null,
+    "code": 3,
+    "reason": "未找到微信开发者工具 CLI",
+    "detail": "检查过 WX_DEVTOOLS_CLI / WX_DEVTOOLS_HOME / 平台默认安装路径；请先运行 scripts/install-runner.*"
+  },
+  "injection": null,
+  "jest": null,
+  "reason": "未找到微信开发者工具 CLI",
+  "exitCode": 3
+}

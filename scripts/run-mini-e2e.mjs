@@ -8,7 +8,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const argv = process.argv.slice(2);
+// 同时接受 --driver=stub 与 --driver stub 两种写法，避免 CI 里写法不同导致接缝失效。
+const argv = process.argv.slice(2).flatMap((a) => {
+  if (!a.startsWith("--") || !a.includes("=")) return [a];
+  const i = a.indexOf("=");
+  return [a.slice(0, i), a.slice(i + 1)];
+});
 const opt = (name, def) => {
   const i = argv.indexOf(name);
   return i >= 0 ? argv[i + 1] : def;
@@ -17,9 +22,19 @@ const flag = (name) => argv.includes(name);
 
 const project = path.resolve(ROOT, opt("--project", "miniprogram"));
 const autoPort = opt("--auto-port", process.env.WX_AUTO_PORT || "9421");
-const outDir = path.resolve(ROOT, opt("--out", "artifacts/latest"));
+// 驱动层接缝：--driver=devtools（默认）用真开发者工具；--driver=stub 只替换「启动开发者工具 + automator.connect」，
+// 其余（门禁、注入、Jest 断言、JUnit、失败截图、run-record、summary）全是同一份生产代码。--mock 是它的旧别名。
+const driver = opt("--driver", process.env.MINI_DRIVER || (flag("--mock") ? "stub" : "devtools"));
+if (!["devtools", "stub"].includes(driver)) {
+  console.error(`[mini-e2e] 未知驱动：${driver}（可选 devtools / stub）`);
+  process.exit(2);
+}
+const stubDriver = driver === "stub";
+const outDir = path.resolve(ROOT, opt("--out", stubDriver ? "artifacts/offline" : "artifacts/latest"));
 const artifacts = path.join(ROOT, "artifacts");
 const noLaunch = flag("--no-launch") || process.env.WX_ALLOW_LAUNCH === "0";
+const stubCli = path.join(ROOT, "tests", "fixtures", "fake-devtools", "fake-cli.bat");
+if (stubDriver && !process.env.WX_DEVTOOLS_CLI && fs.existsSync(stubCli)) process.env.WX_DEVTOOLS_CLI = stubCli;
 const startedAt = new Date();
 
 fs.mkdirSync(outDir, { recursive: true });
@@ -35,6 +50,8 @@ const record = {
   finishedAt: null,
   durationSeconds: 0,
   status: "running",
+  mode: stubDriver ? "offline-stub" : "devtools",
+  driver,
   gate: null,
   injection: null,
   jest: null,
@@ -61,6 +78,7 @@ function run(args, extraEnv = {}) {
 // 1) 门禁：CLI / 端口 / 登录态
 const gateArgs = ["scripts/preflight.mjs", "--project", project, "--auto-port", autoPort, "--json", path.join(outDir, "preflight.json")];
 if (noLaunch) gateArgs.push("--no-launch");
+if (stubDriver) gateArgs.push("--skip-port-probe");
 const gate = run(gateArgs);
 process.stdout.write(gate.stdout);
 process.stderr.write(gate.stderr);
@@ -91,17 +109,19 @@ const envFile = fs.readFileSync(path.join(project, "config", "env.js"), "utf8");
 const pick = (key) => (new RegExp(key + ':\\s*"([^"]*)"').exec(envFile) || [])[1];
 record.injection = { envName: pick("envName"), apiBase: pick("apiBase"), runTag: pick("runTag") };
 
-// 3) Jest：真实驱动开发者工具跑全部小程序用例
+// 3) Jest：真实驱动开发者工具跑全部小程序用例；--mock 时唯一差别是 automator 换受控替身
 const jestBin = path.join(ROOT, "node_modules", "jest", "bin", "jest.js");
+const jestConfig = stubDriver ? "e2e/jest.stub.config.cjs" : "e2e/jest.config.cjs";
 const jestLog = path.join(outDir, "jest.log");
 const jestRes = spawnSync(
   process.execPath,
-  [jestBin, "--config", "e2e/jest.config.cjs", "--runInBand", "--ci"],
+  [jestBin, "--config", jestConfig, "--runInBand", "--ci"],
   {
     cwd: ROOT,
     env: {
       ...process.env,
       WX_AUTO_PORT: autoPort,
+      MINI_DRIVER: driver,
       MINI_EXPECT_ENV_NAME: record.injection.envName,
       MINI_EXPECT_API_BASE: record.injection.apiBase,
       MINI_EXPECT_RUN_TAG: record.injection.runTag,
@@ -113,8 +133,21 @@ const jestRes = spawnSync(
 fs.writeFileSync(jestLog, (jestRes.stdout || "") + (jestRes.stderr || ""), "utf8");
 process.stdout.write(jestRes.stdout || "");
 
+// 3.1) stub 驱动下补一张取证截图：走的是同一份 automator 替身与同一段 PNG 写盘逻辑，
+// 证明「截图」这条产物在离线环境同样可复现，而不是只有真实执行机才拿得到。
+let stubShot = null;
+if (stubDriver) {
+  const shotDir = path.join(outDir, "screenshots");
+  fs.mkdirSync(shotDir, { recursive: true });
+  const shot = run(["scripts/stub-evidence.mjs", "--out", path.join(shotDir, "member-card.png"), "--route", "/pages/member/member"]);
+  process.stdout.write(shot.stdout);
+  process.stderr.write(shot.stderr);
+  const file = path.join(shotDir, "member-card.png");
+  if (fs.existsSync(file)) stubShot = { file: path.relative(ROOT, file), bytes: fs.statSync(file).size };
+}
+
 // 4) 汇总 JUnit XML
-const junitPath = path.join(artifacts, "junit.xml");
+const junitPath = path.join(artifacts, stubDriver ? "offline" : "", "junit.xml");
 let junit = { tests: 0, failures: 0, errors: 0, skipped: 0, time: 0 };
 if (fs.existsSync(junitPath)) {
   const xml = fs.readFileSync(junitPath, "utf8");
@@ -136,6 +169,7 @@ fs.copyFileSync(jestLog, path.join(outDir, "jest.log"));
 
 const failed = jestRes.status !== 0;
 record.jest = { exitCode: jestRes.status, ...junit, screenshots: shots.length };
+if (stubShot) record.evidenceScreenshot = stubShot;
 writeRecord({
   status: failed ? "failed" : "passed",
   exitCode: jestRes.status,
