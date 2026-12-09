@@ -20,7 +20,8 @@ const opt = (name, def) => {
 };
 const flag = (name) => argv.includes(name);
 
-const project = path.resolve(ROOT, opt("--project", "miniprogram"));
+// 项目路径：--project 优先，其次 WX_PROJECT_PATH（CI 变量），默认仓库内的最小演示工程。
+const project = path.resolve(ROOT, opt("--project", process.env.WX_PROJECT_PATH || "miniprogram"));
 const autoPort = opt("--auto-port", process.env.WX_AUTO_PORT || "9421");
 // 驱动层接缝：--driver=devtools（默认）用真开发者工具；--driver=stub 只替换「启动开发者工具 + automator.connect」，
 // 其余（门禁、注入、Jest 断言、JUnit、失败截图、run-record、summary）全是同一份生产代码。--mock 是它的旧别名。
@@ -50,8 +51,12 @@ const record = {
   finishedAt: null,
   durationSeconds: 0,
   status: "running",
-  mode: stubDriver ? "offline-stub" : "devtools",
-  driver,
+  mode: stubDriver ? "offline-stub" : "real-devtools",
+  driver: stubDriver ? "stub" : "real",
+  projectPath: opt("--project", process.env.WX_PROJECT_PATH || "miniprogram"),
+  devtoolsPath: stubDriver ? "tests/fixtures/fake-devtools/fake-cli.bat" : "<devtools-cli>",
+  devtoolsSource: stubDriver ? "stub-driver" : process.env.WX_DEVTOOLS_CLI ? "env:WX_DEVTOOLS_CLI" : "auto-detect",
+  cliVersion: null,
   gate: null,
   injection: null,
   jest: null,
@@ -88,7 +93,19 @@ try {
 } catch {
   preflight = { ok: false, reason: "预检未产出结果" };
 }
-record.gate = preflight;
+// 运行记录会作为产物进公开仓库与 CI artifact，绝对路径一律折成占位符。
+record.gate = {
+  ...preflight,
+  project: preflight.project ? path.relative(ROOT, preflight.project).split(path.sep).join("/") : "miniprogram",
+  projectRaw: undefined,
+  cli: stubDriver ? "tests/fixtures/fake-devtools/fake-cli.bat" : "<devtools-cli>",
+};
+// CLI 版本仅用于区分模式，取不到就留空，不影响判定。
+if (!stubDriver) {
+  const v = spawnSync(preflight.cli || process.env.WX_DEVTOOLS_CLI || "", ["--version"], { encoding: "utf8", timeout: 15000, shell: true });
+  const m = /\d+\.\d+\.\d+/.exec((v.stdout || "") + (v.stderr || ""));
+  if (m) record.cliVersion = m[0];
+}
 if (gate.code !== 0 || !preflight.ok) {
   const reason = preflight.reason || "门禁未通过";
   writeRecord({ status: "blocked", exitCode: gate.code || 4, reason });

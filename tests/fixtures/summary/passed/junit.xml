@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="mini-e2e" tests="9" failures="0" errors="0" time="22.684">
-  <testsuite name="fixture" tests="9" failures="0" errors="0" skipped="0"/>
+<testsuites name="mini-e2e" tests="9" failures="0" errors="0" time="20.214">
+  <testsuite name="mini-e2e" tests="9" failures="0" errors="0" skipped="0" time="20.214"/>
 </testsuites>

@@ -13,8 +13,9 @@ fs.mkdirSync(CHECK_DIR, { recursive: true });
 const baseEnv = {
   MINI_API_BASE: "https://api-test.member-space-demo.invalid/v1",
   MINI_ENV_NAME: "test",
-  MINI_RUN_TAG: "run-20261209-a1",
+  MINI_RUN_TAG: "run-20261210-b2",
   WX_AUTO_PORT: "9421",
+  RUNNER_NAME: "demo-runner",
 };
 
 const fakeCli = path.join(ROOT, "tests", "fixtures", "fake-devtools", "fake-cli.bat");
@@ -24,6 +25,11 @@ const steps = [
     name: "preflight-ok",
     label: "门禁：真实执行机",
     cmd: ["scripts/preflight.mjs", "--project", "miniprogram", "--auto-port", "9421", "--json", "artifacts/preflight.json"],
+  },
+  {
+    name: "mode-detect",
+    label: "模式自检：同一命令下 real 与 stub 的驱动解析",
+    cmd: ["scripts/mode-detect.mjs", "--out", "docs/checks/mode-detect.log"],
   },
   {
     name: "e2e-run",

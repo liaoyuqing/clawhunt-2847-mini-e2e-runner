@@ -1,9 +1,9 @@
 # 门禁：真实执行机
 # 命令：node scripts/preflight.mjs --project miniprogram --auto-port 9421 --json artifacts/preflight.json
-# 时间：2026-12-09T15:32:13.475Z
+# 时间：2026-12-09T18:36:42.361Z
 # 工作目录：仓库根
 # -------------------------------
 [preflight] PASS exit=0 执行机就绪：CLI 可用、端口监听、登录态有效
-[preflight] {"ok":true,"checkedAt":"2026-12-09T15:32:13.767Z","project":"<repo>\\miniprogram","autoPort":9421,"servicePort":10086,"cli":"<devtools-cli>","launchAttempted":false,"login":true,"code":0,"reason":"执行机就绪：CLI 可用、端口监听、登录态有效","detail":""}
+[preflight] {"ok":true,"checkedAt":"2026-12-09T18:36:43.140Z","project":"<repo>\\miniprogram","autoPort":9421,"servicePort":10086,"cli":"<devtools-cli>","launchAttempted":false,"login":true,"code":0,"reason":"执行机就绪：CLI 可用、端口监听、登录态有效","detail":"","portProbe":"tcp"}
 
 # exit=0

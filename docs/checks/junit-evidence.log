@@ -1,30 +1,30 @@
 # JUnit XML 与运行记录
 # 命令：node scripts/show-results.mjs --input artifacts/latest
-# 时间：2026-12-09T15:32:50.028Z
+# 时间：2026-12-09T18:37:18.672Z
 # 工作目录：仓库根
 # -------------------------------
 run-record.json
   status      = passed
-  runner      = <runner-host>
+  runner      = demo-runner
   autoPort    = 9421
   login       = true
   servicePort = 10086
-  injection   = {"envName":"test","apiBase":"https://api-test.member-space-demo.invalid/v1","runTag":"run-20261209-a1"}
-  jest        = {"exitCode":0,"tests":9,"failures":0,"errors":0,"skipped":0,"time":20.214,"screenshots":0}
-  duration    = 28.8s
+  injection   = {"envName":"test","apiBase":"https://api-test.member-space-demo.invalid/v1","runTag":"run-20261210-b2"}
+  jest        = {"exitCode":0,"tests":9,"failures":0,"errors":0,"skipped":0,"time":25.634,"screenshots":0}
+  duration    = 30.6s
 
 junit.xml
-  testsuites @tests = 9  @failures = 0  @time = 20.214
+  testsuites @tests = 9  @failures = 0  @time = 25.634
 
 testcases
-  [ok] 首页渲染标题与两处空间 (e2e\specs\01-home.test.js, 0.037s)
-  [ok] 构建注入的测试环境地址显示在页面上 (e2e\specs\01-home.test.js, 0.039s)
-  [ok] 点击「查看会员卡」跳转到会员卡页 (e2e\specs\01-home.test.js, 1.171s)
-  [ok] 默认展示三条资源需求 (e2e\specs\03-resources.test.js, 0.015s)
-  [ok] 按「供应链」筛选后只剩一条 (e2e\specs\03-resources.test.js, 0.463s)
-  [ok] 筛选无数据的分类时展示空态 (e2e\specs\03-resources.test.js, 0.461s)
-  [ok] 会员卡号、姓名与等级正确展示 (e2e\specs\02-member.test.js, 0.052s)
-  [ok] 三项会员权益全部渲染 (e2e\specs\02-member.test.js, 0.01s)
-  [ok] 点击续期后出现提交提示 (e2e\specs\02-member.test.js, 0.54s)
+  [ok] 首页渲染标题与两处空间 (e2e\specs\01-home.test.js, 0.016s)
+  [ok] 构建注入的测试环境地址显示在页面上 (e2e\specs\01-home.test.js, 0.045s)
+  [ok] 点击「查看会员卡」跳转到会员卡页 (e2e\specs\01-home.test.js, 0.979s)
+  [ok] 默认展示三条资源需求 (e2e\specs\03-resources.test.js, 0.011s)
+  [ok] 按「供应链」筛选后只剩一条 (e2e\specs\03-resources.test.js, 0.437s)
+  [ok] 筛选无数据的分类时展示空态 (e2e\specs\03-resources.test.js, 0.425s)
+  [ok] 会员卡号、姓名与等级正确展示 (e2e\specs\02-member.test.js, 0.039s)
+  [ok] 三项会员权益全部渲染 (e2e\specs\02-member.test.js, 0.011s)
+  [ok] 点击续期后出现提交提示 (e2e\specs\02-member.test.js, 0.527s)
 
 # exit=0

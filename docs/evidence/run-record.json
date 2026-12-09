@@ -1,17 +1,23 @@
 {
   "suite": "mini-e2e",
-  "runner": "<runner-host>",
+  "runner": "demo-runner",
   "labels": "mini-e2e",
   "autoPort": 9421,
   "project": "miniprogram",
-  "startedAt": "2026-12-09T15:32:21.033Z",
-  "finishedAt": "2026-12-09T15:32:49.880Z",
-  "durationSeconds": 28.8,
+  "startedAt": "2026-12-09T18:36:47.918Z",
+  "finishedAt": "2026-12-09T18:37:18.556Z",
+  "durationSeconds": 30.6,
   "status": "passed",
+  "mode": "real-devtools",
+  "driver": "real",
+  "projectPath": "miniprogram",
+  "devtoolsPath": "<devtools-cli>",
+  "devtoolsSource": "env:WX_DEVTOOLS_CLI",
+  "cliVersion": null,
   "gate": {
     "ok": true,
-    "checkedAt": "2026-12-09T15:32:21.669Z",
-    "project": "<repo>\\miniprogram",
+    "checkedAt": "2026-12-09T18:36:48.305Z",
+    "project": "miniprogram",
     "autoPort": 9421,
     "servicePort": 10086,
     "cli": "<devtools-cli>",
@@ -19,12 +25,13 @@
     "login": true,
     "code": 0,
     "reason": "执行机就绪：CLI 可用、端口监听、登录态有效",
-    "detail": ""
+    "detail": "",
+    "portProbe": "tcp"
   },
   "injection": {
     "envName": "test",
     "apiBase": "https://api-test.member-space-demo.invalid/v1",
-    "runTag": "run-20261209-a1"
+    "runTag": "run-20261210-b2"
   },
   "jest": {
     "exitCode": 0,
@@ -32,7 +39,7 @@
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "time": 20.214,
+    "time": 25.634,
     "screenshots": 0
   },
   "reason": "",

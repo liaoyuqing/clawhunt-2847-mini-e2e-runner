@@ -1,16 +1,16 @@
 # 反向对照：故意失败仍留下截图与 JUnit 失败记录
 # 命令：node node_modules/jest/bin/jest.js --config e2e/jest.negative.config.cjs --runInBand --ci
-# 时间：2026-12-09T15:32:50.518Z
+# 时间：2026-12-09T18:37:19.129Z
 # 工作目录：仓库根
 # -------------------------------
   console.log
-    [evidence] 失败截图已保存：artifacts\negative\screenshots\negative-mismatch-1796830376455.png
+    [evidence] 失败截图已保存：artifacts\negative\screenshots\negative-mismatch-1796841444408.png
 
       at log (e2e/helpers/session.js:42:13)
 
-FAIL e2e/negative/failure-capture.test.js (7.027 s)
+FAIL e2e/negative/failure-capture.test.js (5.762 s)
   反向对照 · 失败取证
-    × 故意与页面文本不符，应产生失败截图 (5819 ms)
+    × 故意与页面文本不符，应产生失败截图 (5078 ms)
 
   ● 反向对照 · 失败取证 › 故意与页面文本不符，应产生失败截图
 
@@ -34,7 +34,7 @@ FAIL e2e/negative/failure-capture.test.js (7.027 s)
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        7.099 s, estimated 29 s
+Time:        5.815 s, estimated 8 s
 Ran all test suites.
 
 # exit=1

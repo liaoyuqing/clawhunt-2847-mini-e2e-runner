@@ -14,7 +14,7 @@
 | --- | --- |
 | 登录态过期，脚本没跑却"绿"了 | 门禁先 `cli islogin`，只认明确 `{"login":true}`；否则以 `登录态` 字样失败，退出码 5 |
 | 服务端口没开，自动化连不上 | 先 TCP 探测自动化端口，再按策略 `cli auto` 拉起；仍不通则以「服务端口未开启」失败，退出码 4 |
-| 执行机离线，夜间报告看起来"通过" | 汇总只看**产物**：没有 run-record / JUnit，或产物超过 26 小时，一律判「未执行」，退出码 2 |
+| 执行机离线，夜间报告看起来"通过" | 汇总只看**产物**：完全没有产物 → 「未执行」(2)；有失败记录 → 「失败」(1)，多旧都是失败；通过记录超过 26 小时 → 「需重跑」(1)，不写「通过」 |
 | 用例失败没有现场 | 断言失败即截图（`miniprogram-automator` 的 `screenshot`），并让 JUnit 记一条 failure |
 | 测试环境地址写死在业务代码里 | 构建期注入 `config/env.js`（从环境变量读），业务源码零改动 |
 
@@ -28,11 +28,13 @@ scripts/
   preflight.mjs        门禁：CLI → 端口 → 登录态（退出码 3/4/5）
   inject-env.mjs       构建注入：MINI_API_BASE / MINI_ENV_NAME / MINI_RUN_TAG → miniprogram/config/env.js
   run-mini-e2e.mjs     job 主链路：门禁 → 注入 → Jest → JUnit + 截图 → run-record.json
-  summary.mjs          夜间汇总：通过 / 失败 / 未执行（退出码 0/1/2）
+  summary.mjs          夜间汇总：通过 / 失败 / 需重跑 / 未执行（退出码 0/1/1/2）
+  mode-detect.mjs      模式自检：打印 real 与 stub 两种驱动实际解析到的 CLI
   show-results.mjs     把 JUnit 与运行记录打印成文本证据
   capture-evidence.mjs 一键重跑全部取证命令并落盘 docs/checks
 e2e/
   jest.config.cjs      单 worker、jest-junit 输出 artifacts/junit.xml
+  jest.stub.config.cjs 离线驱动：moduleNameMapper 把 automator 换成本地替身
   helpers/session.js   自动化会话、页面重试、失败截图
   specs/               3 个用例文件、9 条用例（首页 / 会员卡 / 资源对接）
   negative/            反向对照：故意失败，验证截图与 JUnit 失败记录确实产生
@@ -102,9 +104,10 @@ Test-NetConnection 127.0.0.1 -Port 9421
 
 | 场景 | 汇总表状态 | summary.mjs 退出码 | workflow 结果 |
 | --- | --- | --- | --- |
-| 全部用例通过 | 通过 | 0 | 绿 |
-| 有用例失败 / 门禁失败 | 失败 | 1 | 红 |
-| 执行机离线、没有产物、产物超过 26 小时 | 未执行 | 2 | 黄（只告警，不冒充通过） |
+| 26 小时内全部用例通过 | 通过 | 0 | 绿 |
+| 有用例失败 / 门禁失败（无论多久之前） | 失败 | 1 | 红 |
+| 最近一次通过但记录超过 26 小时 | 需重跑 | 1 | 红（过期不能冒充当前状态） |
+| 执行机离线、完全没有产物 | 未执行 | 2 | 黄（只告警，不冒充通过） |
 
 ## 5. 本地跑一遍（不接 CI 也能复现全部证据）
 
@@ -113,6 +116,7 @@ $env:MINI_API_BASE = "https://api-test.example.internal/v1"
 $env:MINI_ENV_NAME = "test"
 $env:MINI_RUN_TAG  = "run-manual-1"
 node scripts/run-mini-e2e.mjs --project miniprogram      # 门禁 + 注入 + Jest
+# 换真实项目：$env:WX_PROJECT_PATH = "D:\work\real-miniprogram"; node scripts/run-mini-e2e.mjs
 node scripts/show-results.mjs --input artifacts/latest     # 看 JUnit 与运行记录
 node scripts/summary.mjs --input artifacts/latest          # 通过/失败/未执行
 node --test tests/unit                                     # 汇总判定单元测试
@@ -132,6 +136,7 @@ node node_modules/jest/bin/jest.js --config e2e/jest.negative.config.cjs --runIn
 | 登录态失效 | 受控 CLI 替身返回 `login=false`：`WX_DEVTOOLS_CLI=tests/fixtures/fake-devtools/fake-cli.bat`、`FAKE_LOGIN=0` | 5 | `微信开发者工具登录态失效（cli islogin 返回 login=false）` |
 | 端口未开 | `node scripts/preflight.mjs --auto-port 9431 --no-launch` | 4 | `微信开发者工具服务端口未开启（自动化端口 9431 未监听，且本次禁止自动拉起）` |
 | 执行机离线 | `node scripts/summary.mjs --input tests/fixtures/summary/offline-empty` | 2 | 汇总表 `小程序 e2e（mini-e2e）｜未执行｜无运行记录（执行机离线或 mini-e2e job 未产出产物）` |
+| 结果过期 | `node scripts/summary.mjs --input tests/fixtures/summary/stale` | 1 | 汇总表 `需重跑｜最近一次结果已过期（43.0 小时前，阈值 26 小时），需重跑夜间任务` |
 
 关于「登录态失效」的取证方式：物理账号在这台机器上是真实登录的，强行登出会破坏执行机本身，
 所以用一个**只实现 `islogin` / `auto` 的受控 CLI 替身**（`tests/fixtures/fake-devtools/`）返回
@@ -164,26 +169,47 @@ npm run e2e:offline                      # = node scripts/run-mini-e2e.mjs --dri
 
 stub 覆盖「页面渲染结果」这一层，不覆盖真机上的端口、登录态与渲染差异——这三类断言仍须在装了开发者工具的执行机上跑 `npm run e2e`。
 
+两种模式在 `run-record.json` 里互斥，事后可核对某次结果到底跑在哪：
+
+| 字段 | 真机 | 离线演练 |
+| --- | --- | --- |
+| `driver` | `real` | `stub` |
+| `devtoolsSource` | `env:WX_DEVTOOLS_CLI` 或 `auto-detect` | `stub-driver` |
+| `devtoolsPath` | `<devtools-cli>`（安装路径不落盘） | `tests/fixtures/fake-devtools/fake-cli.bat` |
+
+同一命令只切换驱动时的解析结果见 `docs/checks/mode-detect.log`（`node scripts/mode-detect.mjs`）。
+
+两种模式在 `run-record.json` 里互斥，事后可核对某次结果到底跑在哪：
+
+| 字段 | 真机 | 离线演练 |
+| --- | --- | --- |
+| `driver` | `real` | `stub` |
+| `devtoolsSource` | `env:WX_DEVTOOLS_CLI` 或 `auto-detect` | `stub-driver` |
+| `devtoolsPath` | `<devtools-cli>`（安装路径不落盘） | `tests/fixtures/fake-devtools/fake-cli.bat` |
+
+同一命令只切换驱动时的解析结果见 `docs/checks/mode-detect.log`（`node scripts/mode-detect.mjs`）。
+
 ## 7. 实测结果（本机 Windows，Node 20 为 workflow 指定版本；实测机为 v26.13.1）
 
 | 项 | 实测值 | 证据 |
 | --- | --- | --- |
 | 门禁 | PASS，服务端口 10086、自动化端口 9421、`login=true` | `docs/checks/preflight-ok.log` |
-| Jest 用例 | 9 条全部通过，0 失败，20.2s | `docs/checks/e2e-run.log`、`docs/evidence/junit.xml` |
-| job 全链路 | exit=0，28.8s，截图 0（无失败） | `docs/checks/junit-evidence.log` |
+| Jest 用例（真机） | 9 条全部通过，0 失败，JUnit time 25.634s | `docs/checks/e2e-run.log`、`docs/evidence/junit.xml` |
+| job 全链路（真机） | exit=0，30.6s，`driver=real`，截图 0（无失败） | `docs/checks/junit-evidence.log` |
 | 构建注入 | `env.js` 212 字节，页面断言 `apiBase` 与注入值一致 | `docs/checks/e2e-run.log` |
-| 失败截图 | 反向对照 1 条失败 → 生成 58519 字节 PNG + JUnit failure | `docs/checks/negative-failure.log`、`docs/evidence/screenshots/` |
+| 失败截图 | 反向对照 1 条失败 → 生成 58394 字节 PNG + JUnit failure | `docs/checks/negative-failure.log`、`docs/evidence/screenshots/` |
 | 登录态失效 | exit=5，含「登录态」 | `docs/checks/ac2-login-expired.log`、`ac2-job-login-expired.log` |
 | 端口未开启 | exit=4 | `docs/checks/ac2-port-closed.log` |
 | 离线汇总 | `未执行`，exit=2 | `docs/checks/ac3-offline-summary.log` |
-| 汇总单元测试 | 5 通过 0 失败 | `docs/checks/unit-tests.log` |
-| 离线端到端（stub 驱动） | 9 通过 0 失败，JUnit 9 用例，截图 7988 字节 | `docs/checks/offline-e2e.log`、`docs/evidence/offline-pass/` |
+| 汇总单元测试 | 7 通过 0 失败（含 stale+failed / stale+passed / fresh+failed / empty） | `docs/checks/unit-tests.log` |
+| 离线端到端（stub 驱动） | 9 通过 0 失败，JUnit 9 用例 1734 字节，截图 7988 字节 | `docs/checks/offline-e2e.log`、`docs/evidence/offline-pass/` |
+| 模式区分 | `driver=real/devtoolsSource=env:WX_DEVTOOLS_CLI` 与 `driver=stub/devtoolsSource=stub-driver` 两行解析结果 | `docs/checks/mode-detect.log`、两份 run-record.json |
 
 日志中的本机绝对路径统一脱敏为 `<repo>`，命令行、时间戳与输出其余内容未改。
 
 ## 8. 换到真实小程序
 
-1. `--project` 指向真实小程序目录（含 `project.config.json`）；
+1. `--project`（或环境变量 `WX_PROJECT_PATH`）指向真实小程序目录（含 `project.config.json`，appid 用真实项目自己的）；
 2. `e2e/specs/` 用例按页面元素改写，保留 `step()` 包裹以获得失败截图；
 3. 真实小程序的接口地址同样只从 `MINI_API_BASE` 注入，业务代码读 `getApp().globalData.env.apiBase`；
 4. 打包体积/小程序 appid 差异不影响本链路（appid 写在 `miniprogram/project.config.json`）。
@@ -194,4 +220,5 @@ stub 覆盖「页面渲染结果」这一层，不覆盖真机上的端口、登
 - 截图由 `miniprogram-automator` 的 `screenshot` 产出；开发者工具本身没有录屏导出能力，本仓库未附视频。
 - runner 注册、Actions 触发属于执行机侧动作，需在目标仓库的管理员权限下执行，本仓库只提供脚本与
   workflow；本机取证用的是同一条脚本链路（`run-mini-e2e.mjs`）而不是托管的 Actions 运行。
-- 夜间汇总的 26 小时窗口是经验值：每日跑一次时，昨天的产物不会冒充今天的通过。
+- 夜间汇总的 26 小时窗口是经验值：每日跑一次时，昨天的产物不会冒充今天的通过（判「需重跑」而不是「未执行」）。
+- 离线复现用 `--driver=stub`，产物里的 `driver="stub"` 标明它是演练记录；真机记录是 `driver="real"`，两者在 run-record 里不会混淆。

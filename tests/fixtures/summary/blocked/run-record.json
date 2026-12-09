@@ -1,13 +1,15 @@
 {
   "suite": "mini-e2e",
+  "runner": "demo-runner",
+  "driver": "stub",
+  "durationSeconds": 23.4,
   "status": "blocked",
   "startedAt": "2026-12-09T15:31:13.879Z",
   "finishedAt": "2026-12-09T15:31:13.879Z",
-  "durationSeconds": 23.4,
+  "reason": "微信开发者工具登录态失效（cli islogin 返回 login=false）",
   "jest": {
     "exitCode": 1,
-    "tests": 9,
-    "failures": 2
-  },
-  "reason": "微信开发者工具登录态失效（cli islogin 返回 login=false）"
+    "tests": 0,
+    "failures": 0
+  }
 }

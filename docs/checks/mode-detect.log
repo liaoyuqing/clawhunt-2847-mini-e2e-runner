@@ -1,0 +1,32 @@
+# 模式自检：同一命令下 real 与 stub 的驱动解析
+# 命令：node scripts/mode-detect.mjs --out docs/checks/mode-detect.log
+# 时间：2026-12-09T18:36:46.172Z
+# 工作目录：仓库根
+# -------------------------------
+# 模式自检：真机驱动 与 离线 stub 驱动的解析结果
+# 时间：2026-12-09T18:36:47.325Z
+# 命令基线：node scripts/run-mini-e2e.mjs [--driver=...]（只改环境变量/参数，其余完全相同）
+
+## 1) WX_DEVTOOLS_CLI 指向已安装的 cli → 真机驱动
+   resolveCli(<devtools-cli>) = <devtools-cli>
+   run-record 字段：driver="real"　devtoolsSource="env:WX_DEVTOOLS_CLI"　devtoolsPath="<devtools-cli>"
+
+## 1b) WX_DEVTOOLS_CLI 未设置 → 按平台标准安装路径自动探测
+   resolveCli(undefined) = <devtools-cli>
+   run-record 字段：driver="real"　devtoolsSource="auto-detect"　devtoolsPath="<devtools-cli>"
+   说明：非标准安装位置（自定义盘符/目录）需用 WX_DEVTOOLS_CLI 或 WX_DEVTOOLS_HOME 指定，安装脚本已覆盖此步。
+
+## 2) --driver=stub（离线演练）→ 门禁改走受控 CLI 替身
+   resolveCli(fixtures/fake-devtools/fake-cli.bat) = tests/fixtures/fake-devtools/fake-cli.bat
+   run-record 字段：driver="stub"　devtoolsSource="stub-driver"　devtoolsPath="tests/fixtures/fake-devtools/fake-cli.bat"
+
+## 3) 同一命令只切换驱动 → 记录里的 driver 字段互斥
+   node scripts/run-mini-e2e.mjs --driver=devtools → driver="real"
+   node scripts/run-mini-e2e.mjs --driver=stub     → driver="stub"
+
+## 结论
+真机可用：CLI 解析成功，real 分支即本机真实运行链路。
+两种模式在 run-record.json 的 driver/devtoolsSource/devtoolsPath 三列上互斥，可事后核对某次结果到底跑在哪。
+[mode-detect] 已写入 docs/checks/mode-detect.log
+
+# exit=0

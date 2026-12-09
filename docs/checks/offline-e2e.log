@@ -1,30 +1,30 @@
 # 离线端到端证据（stub 驱动）：门禁 → 注入 → Jest → JUnit + 截图，全程不需要开发者工具
-# 时间：2026-12-09T17:41:18.605Z
+# 时间：2026-12-09T18:38:27.809Z
+# 注意：这是「可复现的补充证据」，不是真机替代；真机记录见 docs/evidence/run-record.json（driver=real）。
 
 $ npm run e2e:offline   (= node scripts/run-mini-e2e.mjs --driver=stub)
 [preflight] PASS exit=0 执行机就绪：CLI 可用、端口监听、登录态有效
-[preflight] {"ok":true,"checkedAt":"2026-12-09T17:41:18.826Z","project":"<repo>\\miniprogram","autoPort":9421,"servicePort":10086,"cli":"<repo>\\tests\\fixtures\\fake-devtools\\fake-cli.bat","launchAttempted":false,"login":true,"code":0,"reason":"执行机就绪：CLI 可用、端口监听、登录态有效","detail":"","portProbe":"skipped"}
-[inject] 写入 miniprogram\config\env.js（213 字节，sha256:bda9129e3ee0530a）
-[inject] envName=test apiBase=https://api-test.member-space-demo.invalid/v1 runTag=stub-20261210-a1
+[preflight] {"ok":true,"checkedAt":"2026-12-09T18:38:28.011Z","project":"<repo>\\miniprogram","autoPort":9421,"servicePort":10086,"cli":"<repo>\\tests\\fixtures\\fake-devtools\\fake-cli.bat","launchAttempted":false,"login":true,"code":0,"reason":"执行机就绪：CLI 可用、端口监听、登录态有效","detail":"","portProbe":"skipped"}
+[inject] 写入 miniprogram\config\env.js（213 字节，sha256:3491f564fdba8c9b）
+[inject] envName=test apiBase=https://api-test.member-space-demo.invalid/v1 runTag=stub-20261210-b2
 [stub] 页面 /pages/member/member 渲染正常，会员卡号 M-000123，截图已写入 artifacts\offline\screenshots\member-card.png
-[mini-e2e] PASS 用例=9 失败=0 跳过=0 截图=0 exit=0
+[mini-e2e] PASS 用例=9 失败=0 跳过=0 截图=1 exit=0
 [mini-e2e] JUnit XML：artifacts\offline\junit.xml
 # exit=0
 
-# 产物：
-#   artifacts/offline/junit.xml  1723 字节
-#   artifacts/offline/run-record.json  1268 字节
-#   artifacts/offline/screenshots/member-card.png  7988 字节
+# 通过侧产物：
+#   docs/evidence/offline-pass/junit.xml  1734 字节
+#   docs/evidence/offline-pass/screenshots/member-card.png  7988 字节
 
-$ npx jest --config e2e/jest.negative.stub.config.cjs --runInBand --ci   (故意断言不符，验证失败截图)
+$ node node_modules/jest/bin/jest.js --config e2e/jest.negative.stub.config.cjs --runInBand --ci   (故意断言不符，验证失败截图)
   console.log
-    [evidence] 失败截图已保存：artifacts\screenshots\negative-mismatch-1796838085529.png
+    [evidence] 失败截图已保存：artifacts\screenshots\negative-mismatch-1796841515221.png
 
       at log (e2e/helpers/session.js:42:13)
 
 FAIL e2e/negative/failure-capture.test.js
   反向对照 · 失败取证
-    × 故意与页面文本不符，应产生失败截图 (432 ms)
+    × 故意与页面文本不符，应产生失败截图 (429 ms)
 
   ● 反向对照 · 失败取证 › 故意与页面文本不符，应产生失败截图
 
@@ -48,14 +48,18 @@ FAIL e2e/negative/failure-capture.test.js
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        0.689 s, estimated 1 s
+Time:        0.755 s, estimated 1 s
 Ran all test suites.
 # exit=1
+# 失败侧产物：
+#   docs/evidence/offline-fail/junit.xml  932 字节
+#   docs/evidence/offline-fail/screenshots/negative-mismatch.png  7988 字节
 
-# 失败产物：
-#   artifacts/negative-stub/junit.xml  932 字节
-#   artifacts/screenshots/negative-mismatch-1796838085529.png  7988 字节
+# JUnit 头部与 PNG 头校验（真实文件，不是占位）：
+#   docs/evidence/offline-pass/junit.xml  <testsuites name="mini-e2e-stub" tests="9" failures="0" errors="0" time="3.787">
+#   docs/evidence/offline-fail/junit.xml  <testsuites name="mini-e2e-negative-stub" tests="1" failures="1" errors="0" time="0.752">
+#   docs/evidence/offline-pass/screenshots/member-card.png  magic=89504e470d0a1a0a  width=320  height=200
+#   docs/evidence/offline-fail/screenshots/negative-mismatch.png  magic=89504e470d0a1a0a  width=320  height=200
 
-# PNG 头校验（真实 PNG，不是空文件）：
-#   artifacts/offline/screenshots/member-card.png  magic=89504e470d0a1a0a  width=320  height=200
-#   artifacts/screenshots/negative-mismatch-1796838085529.png  magic=89504e470d0a1a0a  width=320  height=200
+# 模式字段（与真机记录对比，用来区分某次结果跑在哪）：
+#   driver=stub  devtoolsSource=stub-driver  devtoolsPath=tests/fixtures/fake-devtools/fake-cli.bat

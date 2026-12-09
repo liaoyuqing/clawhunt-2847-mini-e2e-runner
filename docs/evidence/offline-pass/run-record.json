@@ -1,22 +1,26 @@
 {
   "suite": "mini-e2e",
-  "runner": "<runner-host>",
+  "runner": "demo-runner",
   "labels": "mini-e2e",
   "autoPort": 9421,
   "project": "miniprogram",
-  "startedAt": "2026-12-09T17:41:18.723Z",
-  "finishedAt": "2026-12-09T17:41:24.269Z",
-  "durationSeconds": 5.5,
+  "startedAt": "2026-12-09T18:38:27.911Z",
+  "finishedAt": "2026-12-09T18:38:33.645Z",
+  "durationSeconds": 5.7,
   "status": "passed",
   "mode": "offline-stub",
   "driver": "stub",
+  "projectPath": "miniprogram",
+  "devtoolsPath": "tests/fixtures/fake-devtools/fake-cli.bat",
+  "devtoolsSource": "stub-driver",
+  "cliVersion": null,
   "gate": {
     "ok": true,
-    "checkedAt": "2026-12-09T17:41:18.826Z",
-    "project": "<repo>\\miniprogram",
+    "checkedAt": "2026-12-09T18:38:28.011Z",
+    "project": "miniprogram",
     "autoPort": 9421,
     "servicePort": 10086,
-    "cli": "<repo>\\tests\\fixtures\\fake-devtools\\fake-cli.bat",
+    "cli": "tests/fixtures/fake-devtools/fake-cli.bat",
     "launchAttempted": false,
     "login": true,
     "code": 0,
@@ -27,7 +31,7 @@
   "injection": {
     "envName": "test",
     "apiBase": "https://api-test.member-space-demo.invalid/v1",
-    "runTag": "stub-20261210-a1"
+    "runTag": "stub-20261210-b2"
   },
   "jest": {
     "exitCode": 0,
@@ -35,8 +39,8 @@
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "time": 3.74,
-    "screenshots": 0
+    "time": 3.787,
+    "screenshots": 1
   },
   "reason": "",
   "evidenceScreenshot": {

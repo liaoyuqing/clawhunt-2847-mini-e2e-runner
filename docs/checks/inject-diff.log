@@ -1,5 +1,5 @@
 # 构建注入证据：注入前后对比（业务源码零改动）
-# 时间：2026-12-09T17:41:39.328Z
+# 时间：2026-12-09T18:41:08.912Z
 
 $ test -e miniprogram/config/env.js  →  不存在（尚未注入，app.js 走 config/env.fallback.js）
 
