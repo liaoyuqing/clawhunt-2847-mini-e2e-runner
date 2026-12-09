@@ -1,24 +1,14 @@
 # 匿名可读性核对：未登录状态从 codeload 下载公开仓库 tarball，解包后核对文件数与关键文件 sha256
 # 命令：node <核对脚本>  （等价于 curl -L https://codeload.github.com/liaoyuqing/clawhunt-2847-mini-e2e-runner/tar.gz/refs/heads/main | tar xz）
 # URL: https://codeload.github.com/liaoyuqing/clawhunt-2847-mini-e2e-runner/tar.gz/refs/heads/main
-# 时间: 2026-12-09T17:51:37.821Z
-# HTTP 200，下载 141780 字节，解包后文件数 92（根目录 clawhunt-2847-mini-e2e-runner-main/）
+# 时间: 2026-12-09T18:19:59.262Z
+# HTTP 200，下载 136559 字节，解包后文件数 81（根目录 clawhunt-2847-mini-e2e-runner-main/）
 # 说明：本日志文件自身不参与下文 sha256 比对，其余文件与仓库工作副本逐字节一致
 # 文件清单：
 #   .github/workflows/mini-e2e.yml
 #   .github/workflows/mini-nightly-summary.yml
 #   .gitignore
 #   README.md
-#   artifacts/latest/preflight.json
-#   artifacts/latest/run-record.json
-#   artifacts/negative-stub/junit.xml
-#   artifacts/offline/jest.log
-#   artifacts/offline/junit.xml
-#   artifacts/offline/preflight.json
-#   artifacts/offline/run-record.json
-#   artifacts/offline/screenshots/member-card.png
-#   artifacts/offline/screenshots/negative-mismatch-1796838085529.png
-#   artifacts/screenshots/negative-mismatch-1796838085529.png
 #   docs/checks/ac2-job-login-expired.log
 #   docs/checks/ac2-login-expired.log
 #   docs/checks/ac2-port-closed.log
@@ -56,7 +46,6 @@
 #   miniprogram/app.json
 #   miniprogram/app.wxss
 #   miniprogram/config/env.fallback.js
-#   miniprogram/config/env.js
 #   miniprogram/mock/data.js
 #   miniprogram/pages/index/index.js
 #   miniprogram/pages/index/index.json
