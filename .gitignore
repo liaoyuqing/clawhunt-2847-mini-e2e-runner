@@ -1,0 +1,7 @@
+node_modules/
+artifacts/
+miniprogram/config/env.js
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,34 @@
+<view class="card">
+  <view class="row">
+    <text class="h1">会员空间平台</text>
+    <text class="badge" id="env-name">{{envName}}</text>
+  </view>
+  <view class="muted">今日开放工位 18 个 · 预约活动 2 场</view>
+  <view class="muted">接口环境：<text id="api-base">{{apiBase}}</text></view>
+</view>
+
+<view class="card">
+  <view class="row">
+    <text class="section">空间概览</text>
+    <text class="muted">共 {{spaces.length}} 处</text>
+  </view>
+  <view class="space-item" wx:for="{{spaces}}" wx:key="id">
+    <text>{{item.name}}</text>
+    <text class="muted">{{item.seats}} 座 · {{item.status}}</text>
+  </view>
+</view>
+
+<view class="card">
+  <view class="section">我的会员卡</view>
+  <view class="muted">{{member.name}} · {{member.cardNo}} · {{member.level}}</view>
+  <view class="btn" id="btn-member" bindtap="goMember">查看会员卡</view>
+  <view class="btn btn-ghost" id="btn-resources" bindtap="goResources">浏览资源对接</view>
+</view>
+
+<view class="card">
+  <view class="section">最新资源需求</view>
+  <view class="demand" wx:for="{{demands}}" wx:key="id">
+    <text id="demand-{{item.id}}">{{item.title}}</text>
+    <text class="muted">{{item.category}}</text>
+  </view>
+</view>

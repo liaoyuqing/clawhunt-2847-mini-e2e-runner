@@ -1,0 +1,16 @@
+<view class="tabs">
+  <view class="tab {{filter === item ? 'active' : ''}}" wx:for="{{filters}}" wx:key="*this"
+        data-value="{{item}}" bindtap="setFilter" id="tab-{{item}}">{{item}}</view>
+</view>
+
+<view class="card" wx:if="{{!empty}}">
+  <view class="item" wx:for="{{demands}}" wx:key="id" id="item-{{item.id}}">
+    <view class="row">
+      <text>{{item.title}}</text>
+      <text class="muted">{{item.category}}</text>
+    </view>
+    <text class="muted">{{item.owner}} · 预算 {{item.budget}} 元</text>
+  </view>
+</view>
+
+<view class="card empty" wx:else id="empty-tip">该分类暂无需求</view>

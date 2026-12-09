@@ -1,0 +1,9 @@
+PASS e2e/specs/01-home.test.js (7.916 s)
+PASS e2e/specs/03-resources.test.js (6.348 s)
+PASS e2e/specs/02-member.test.js (5.795 s)
+
+Test Suites: 3 passed, 3 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        20.217 s, estimated 23 s
+Ran all test suites.

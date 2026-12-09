@@ -1,0 +1,4 @@
+.h1 { font-size: 36rpx; font-weight: 600; }
+.section { font-size: 30rpx; font-weight: 600; }
+.badge { background: #eef2ff; color: #3730a3; border-radius: 999rpx; padding: 4rpx 16rpx; font-size: 22rpx; }
+.space-item, .demand { display: flex; justify-content: space-between; padding: 16rpx 0; border-bottom: 1rpx solid #f1f2f4; }

@@ -1,0 +1,59 @@
+name: mini-nightly-summary
+
+# 夜间汇总独立于执行机运行：执行机离线时这里仍然会跑，并把小程序用例判为「未执行」。
+on:
+  schedule:
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 找到最近一次已完成的 mini-e2e 运行
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --workflow mini-e2e.yml --limit 10 \
+            --json databaseId,status --jq '[.[] | select(.status=="completed")][0].databaseId // ""')
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "最近一次已完成运行：${run_id:-（无）}"
+
+      - name: 下载该次运行的产物
+        if: steps.latest.outputs.run_id != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts/latest
+          gh run download "${{ steps.latest.outputs.run_id }}" -n mini-e2e-result -D artifacts/latest || \
+            echo "::warning::产物下载失败，按无结果处理"
+
+      - name: 汇总（通过 / 失败 / 未执行）
+        id: summary
+        run: |
+          set +e
+          node scripts/summary.mjs --input artifacts/latest --markdown summary.md --github-summary "$GITHUB_STEP_SUMMARY"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: 用例失败时让汇总 job 变红
+        if: steps.summary.outputs.code == '1'
+        run: |
+          echo "::error title=小程序 e2e 失败::详见上方汇总表"
+          exit 1
+
+      - name: 执行机离线（未执行）时只告警，不伪装成通过
+        if: steps.summary.outputs.code == '2'
+        run: echo "::warning title=小程序 e2e 未执行::执行机没有产出结果，本行状态为「未执行」"

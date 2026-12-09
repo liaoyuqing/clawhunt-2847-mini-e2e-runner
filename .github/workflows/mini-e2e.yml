@@ -1,0 +1,64 @@
+name: mini-e2e
+
+on:
+  schedule:
+    # 每天 18:00 UTC = 次日 02:00 (UTC+8) 夜间回归
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      project_path:
+        description: "小程序项目目录（默认 miniprogram）"
+        required: false
+        default: "miniprogram"
+
+concurrency:
+  group: mini-e2e
+  cancel-in-progress: false
+
+jobs:
+  mini-e2e:
+    # 只能落在注册了 mini-e2e 标签的自托管执行机上：那里装着微信开发者工具且已登录
+    runs-on: [self-hosted, mini-e2e]
+    timeout-minutes: 40
+    env:
+      MINI_ENV_NAME: test
+      MINI_API_BASE: ${{ vars.MINI_API_BASE_TEST }}
+      MINI_RUN_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+      WX_AUTO_PORT: "9421"
+      RUNNER_NAME: ${{ runner.name }}
+      RUNNER_LABELS: mini-e2e
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 门禁 + 运行小程序 e2e
+        # 门禁（CLI / 服务端口 / 登录态）与用例执行在同一个入口：
+        # 门禁失败时也会写出 run-record.json（status=blocked），汇总才能判定为「失败」而不是「未执行」。
+        run: node scripts/run-mini-e2e.mjs --project ${{ inputs.project_path || 'miniprogram' }} --out artifacts/latest
+
+      - name: 汇总当次结果
+        if: always()
+        run: node scripts/summary.mjs --input artifacts/latest --json artifacts/latest/summary.json || true
+
+      - name: 上传结果（JUnit XML / 失败截图 / 运行记录）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-e2e-result
+          path: artifacts/latest
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: 告警（失败时）
+        if: failure()
+        run: |
+          echo "::error title=mini-e2e 失败::门禁或用例失败，详见 run-record.json 与 docs/checks 中的错误文本"
+          exit 1

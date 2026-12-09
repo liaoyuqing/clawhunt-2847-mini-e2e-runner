@@ -1,0 +1,13 @@
+# mini-e2e 全量：真实开发者工具 + 真实小程序
+# 命令：node scripts/run-mini-e2e.mjs --project miniprogram --auto-port 9421
+# 时间：2026-12-09T15:32:19.930Z
+# 工作目录：仓库根
+# -------------------------------
+[preflight] PASS exit=0 执行机就绪：CLI 可用、端口监听、登录态有效
+[preflight] {"ok":true,"checkedAt":"2026-12-09T15:32:21.669Z","project":"<repo>\\miniprogram","autoPort":9421,"servicePort":10086,"cli":"<devtools-cli>","launchAttempted":false,"login":true,"code":0,"reason":"执行机就绪：CLI 可用、端口监听、登录态有效","detail":""}
+[inject] 写入 miniprogram\config\env.js（212 字节，sha256:a11db0b9c4d00702）
+[inject] envName=test apiBase=https://api-test.member-space-demo.invalid/v1 runTag=run-20261209-a1
+[mini-e2e] PASS 用例=9 失败=0 跳过=0 截图=0 exit=0
+[mini-e2e] JUnit XML：artifacts\latest\junit.xml
+
+# exit=0

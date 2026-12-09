@@ -1,0 +1,18 @@
+<view class="card">
+  <view class="card-no" id="card-no">{{member.cardNo}}</view>
+  <view class="row">
+    <text id="member-name">{{member.name}}</text>
+    <text class="level" id="member-level">{{member.level}}</text>
+  </view>
+  <view class="muted">积分 {{member.points}}</view>
+</view>
+
+<view class="card">
+  <view class="section">会员权益</view>
+  <view wx:for="{{member.benefits}}" wx:key="*this" class="benefit" id="benefit-{{index}}">{{item}}</view>
+</view>
+
+<view class="card">
+  <view class="btn" id="btn-renew" bindtap="renew">续期一年</view>
+  <view wx:if="{{renewed}}" class="ok" id="renewed-tip">已提交续期申请（演示）</view>
+</view>

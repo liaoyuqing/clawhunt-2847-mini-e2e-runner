@@ -1,0 +1,12 @@
+{
+  "suite": "mini-e2e",
+  "status": "failed",
+  "startedAt": "2026-12-09T15:31:13.879Z",
+  "finishedAt": "2026-12-09T15:31:13.879Z",
+  "durationSeconds": 23.4,
+  "jest": {
+    "exitCode": 1,
+    "tests": 9,
+    "failures": 2
+  }
+}

@@ -1,0 +1,40 @@
+# 反向对照：故意失败仍留下截图与 JUnit 失败记录
+# 命令：node node_modules/jest/bin/jest.js --config e2e/jest.negative.config.cjs --runInBand --ci
+# 时间：2026-12-09T15:32:50.518Z
+# 工作目录：仓库根
+# -------------------------------
+  console.log
+    [evidence] 失败截图已保存：artifacts\negative\screenshots\negative-mismatch-1796830376455.png
+
+      at log (e2e/helpers/session.js:42:13)
+
+FAIL e2e/negative/failure-capture.test.js (7.027 s)
+  反向对照 · 失败取证
+    × 故意与页面文本不符，应产生失败截图 (5819 ms)
+
+  ● 反向对照 · 失败取证 › 故意与页面文本不符，应产生失败截图
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "这个标题不存在"
+    Received: "会员空间平台"
+
+       8 |     await step("negative-mismatch", async () => {
+       9 |       const title = await (await page.$(".h1")).text();
+    > 10 |       expect(title).toBe("这个标题不存在");
+         |                     ^
+      11 |     });
+      12 |   });
+      13 | });
+
+      at toBe (e2e/negative/failure-capture.test.js:10:21)
+      at step (e2e/helpers/session.js:53:12)
+      at Object.<anonymous> (e2e/negative/failure-capture.test.js:8:5)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        7.099 s, estimated 29 s
+Ran all test suites.
+
+# exit=1

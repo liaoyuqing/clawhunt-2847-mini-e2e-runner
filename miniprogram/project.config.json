@@ -1,0 +1,16 @@
+{
+  "appid": "wxe31bc806057b0c24",
+  "projectname": "clawhunt-2847-mini-e2e-runner",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "ignoreUploadUnusedFiles": true
+  },
+  "packOptions": { "ignore": [], "include": [] },
+  "editorSetting": {}
+}

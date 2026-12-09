@@ -1,0 +1,10 @@
+# 失败路径：服务端口未开启（端口无监听且禁止自动拉起）
+# 命令：node scripts/preflight.mjs --project miniprogram --auto-port 9431 --no-launch
+# 时间：2026-12-09T15:33:02.951Z
+# 工作目录：仓库根
+# -------------------------------
+[preflight] FAIL exit=4 微信开发者工具服务端口未开启（自动化端口 9431 未监听，且本次禁止自动拉起）
+[preflight] 详情：在 IDE「设置 → 安全设置」开启服务端口，或允许 job 以 cli auto 拉起开发者工具
+[preflight] {"ok":false,"checkedAt":"2026-12-09T15:33:03.425Z","project":"<repo>\\miniprogram","autoPort":9431,"servicePort":10086,"cli":"<devtools-cli>","launchAttempted":false,"login":null,"code":4,"reason":"微信开发者工具服务端口未开启（自动化端口 9431 未监听，且本次禁止自动拉起）","detail":"在 IDE「设置 → 安全设置」开启服务端口，或允许 job 以 cli auto 拉起开发者工具"}
+
+# exit=4

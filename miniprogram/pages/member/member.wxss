@@ -1,0 +1,5 @@
+.card-no { font-size: 40rpx; letter-spacing: 4rpx; font-weight: 600; }
+.level { background: #fef3c7; color: #92400e; border-radius: 8rpx; padding: 4rpx 12rpx; font-size: 22rpx; }
+.benefit { padding: 12rpx 0; border-bottom: 1rpx solid #f1f2f4; }
+.section { font-size: 30rpx; font-weight: 600; }
+.ok { color: #047857; margin-top: 16rpx; text-align: center; }
