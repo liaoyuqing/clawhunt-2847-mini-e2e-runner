@@ -1,7 +1,7 @@
 # 小程序自动化执行机与 CI 接入（mini-e2e runner）
 
 一台上机即用的 Windows/macOS 小程序自动化执行机：装好微信开发者工具 → 开启服务端口 → 用
-`cli auto --project <项目> --auto-port 9421` 以自动化模式打开项目 → 用手写 Jest 用例驱动
+`cli auto --project <项目> --auto-port 9420` 以自动化模式打开项目 → 用手写 Jest 用例驱动
 `miniprogram-automator` 跑通全部小程序用例 → 产出 JUnit XML 与失败截图 → 注册为自托管 runner
 （标签 `mini-e2e`）接入 GitHub Actions，夜间与手动触发。
 
@@ -70,16 +70,16 @@ macOS 用 `./scripts/install-runner.sh https://github.com/<owner>/<repo>`（令�
 ### 3.1 服务端口配置
 
 开发者工具「设置 → 安全设置」里开启**服务端口**（HTTP 端口，默认 9420；`scripts/lib/devtools.mjs`
-会从 `User Data/<profile>/Default/.ide` 读实际端口）。自动化端口由 `cli auto --auto-port` 指定，
-本仓库固定 **9421**，避免和 IDE 自身的 HTTP 端口冲突。
+会从 `User Data/<profile>/Default/.ide` 读实际端口）。自动化端口默认 **9420**，与订单写的
+`cli auto --auto-port 9420` 一致；需要换端口时用 `--auto-port <端口>` 或 `WX_AUTO_PORT` 覆盖。
 
 排查顺序：
 
 ```powershell
 # 端口有没有人听
-Test-NetConnection 127.0.0.1 -Port 9421
+Test-NetConnection 127.0.0.1 -Port 9420
 # 手工以自动化模式拉起（IDE 未启动时也会顺带启动它）
-& "<安装目录>\cli.bat" auto --project miniprogram --auto-port 9421
+& "<安装目录>\cli.bat" auto --project miniprogram --auto-port 9420
 # 只看登录态
 & "<安装目录>\cli.bat" islogin
 ```
@@ -158,7 +158,7 @@ npm run e2e:offline                      # = node scripts/run-mini-e2e.mjs --dri
 | 层 | 真实运行 | 离线复现 |
 | --- | --- | --- |
 | 开发者工具进程 | cli.bat + IDE + 已登录账号 | `tests/fixtures/fake-devtools` 受控 CLI（islogin/auto）+ 端口探测记为 skipped |
-| automator | 连 ws://127.0.0.1:9421 | `jest.stub.config.cjs` 把 `miniprogram-automator` 映射到 `tests/fixtures/mock-automator`（固定页面模型） |
+| automator | 连 ws://127.0.0.1:9420 | `jest.stub.config.cjs` 把 `miniprogram-automator` 映射到 `tests/fixtures/mock-automator`（固定页面模型） |
 
 门禁、注入、Jest 用例、JUnit 报告、截图、run-record 都是同一份代码，只有驱动层被替换：
 
@@ -193,9 +193,9 @@ stub 覆盖「页面渲染结果」这一层，不覆盖真机上的端口、登
 
 | 项 | 实测值 | 证据 |
 | --- | --- | --- |
-| 门禁 | PASS，服务端口 10086、自动化端口 9421、`login=true` | `docs/checks/preflight-ok.log` |
-| Jest 用例（真机） | 9 条全部通过，0 失败，JUnit time 25.634s | `docs/checks/e2e-run.log`、`docs/evidence/junit.xml` |
-| job 全链路（真机） | exit=0，30.6s，`driver=real`，截图 0（无失败） | `docs/checks/junit-evidence.log` |
+| 门禁 | PASS，服务端口 10086、自动化端口 9420、`login=true` | `docs/checks/preflight-ok.log` |
+| Jest 用例（真机） | 9 条全部通过，0 失败，JUnit time 17.166s | `docs/checks/e2e-run.log`、`docs/evidence/junit.xml` |
+| job 全链路（真机） | exit=0，20.1s，`driver=real`，截图 0（无失败） | `docs/checks/junit-evidence.log` |
 | 构建注入 | `env.js` 212 字节，页面断言 `apiBase` 与注入值一致 | `docs/checks/e2e-run.log` |
 | 失败截图 | 反向对照 1 条失败 → 生成 58394 字节 PNG + JUnit failure | `docs/checks/negative-failure.log`、`docs/evidence/screenshots/` |
 | 登录态失效 | exit=5，含「登录态」 | `docs/checks/ac2-login-expired.log`、`ac2-job-login-expired.log` |

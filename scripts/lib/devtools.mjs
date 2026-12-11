@@ -7,7 +7,7 @@ import path from "node:path";
 
 const IS_WIN = process.platform === "win32";
 
-export const DEFAULT_AUTO_PORT = 9421;
+export const DEFAULT_AUTO_PORT = 9420;
 
 // CLI 位置：环境变量优先，其次按平台常见安装路径探测。
 export function resolveCli(override) {

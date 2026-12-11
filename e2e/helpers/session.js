@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const automator = require("miniprogram-automator");
 
-const AUTO_PORT = Number(process.env.WX_AUTO_PORT || 9421);
+const AUTO_PORT = Number(process.env.WX_AUTO_PORT || 9420);
 const SHOT_DIR = path.resolve(process.env.MINI_SHOT_DIR || "artifacts/screenshots");
 
 let mp = null;

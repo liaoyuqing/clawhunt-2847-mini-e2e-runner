@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="mini-e2e-negative-stub" tests="1" failures="1" errors="0" time="0.752">
-  <testsuite name="反向对照 · 失败取证" errors="0" failures="1" skipped="0" timestamp="2026-12-09T18:38:34" time="0.702" tests="1">
-    <testcase classname="e2e\negative\failure-capture.test.js" name="故意与页面文本不符，应产生失败截图" time="0.429">
+<testsuites name="mini-e2e-negative-stub" tests="1" failures="1" errors="0" time="0.684">
+  <testsuite name="反向对照 · 失败取证" errors="0" failures="1" skipped="0" timestamp="2026-12-11T11:56:13" time="0.645" tests="1">
+    <testcase classname="e2e\negative\failure-capture.test.js" name="故意与页面文本不符，应产生失败截图" time="0.423">
       <failure>Error: expect(received).toBe(expected) // Object.is equality
 
 Expected: &quot;这个标题不存在&quot;

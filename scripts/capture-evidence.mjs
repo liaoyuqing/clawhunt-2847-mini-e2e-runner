@@ -14,7 +14,7 @@ const baseEnv = {
   MINI_API_BASE: "https://api-test.member-space-demo.invalid/v1",
   MINI_ENV_NAME: "test",
   MINI_RUN_TAG: "run-20261210-b2",
-  WX_AUTO_PORT: "9421",
+  WX_AUTO_PORT: "9420",
   RUNNER_NAME: "demo-runner",
 };
 
@@ -24,7 +24,7 @@ const steps = [
   {
     name: "preflight-ok",
     label: "门禁：真实执行机",
-    cmd: ["scripts/preflight.mjs", "--project", "miniprogram", "--auto-port", "9421", "--json", "artifacts/preflight.json"],
+    cmd: ["scripts/preflight.mjs", "--project", "miniprogram", "--auto-port", "9420", "--json", "artifacts/preflight.json"],
   },
   {
     name: "mode-detect",
@@ -34,7 +34,7 @@ const steps = [
   {
     name: "e2e-run",
     label: "mini-e2e 全量：真实开发者工具 + 真实小程序",
-    cmd: ["scripts/run-mini-e2e.mjs", "--project", "miniprogram", "--auto-port", "9421"],
+    cmd: ["scripts/run-mini-e2e.mjs", "--project", "miniprogram", "--auto-port", "9420"],
     env: baseEnv,
   },
   {
@@ -52,13 +52,13 @@ const steps = [
   {
     name: "ac2-login-expired",
     label: "AC2 门禁：登录态失效（受控 CLI 替身，同一 preflight 代码）",
-    cmd: ["scripts/preflight.mjs", "--project", "miniprogram", "--auto-port", "9421", "--no-launch"],
+    cmd: ["scripts/preflight.mjs", "--project", "miniprogram", "--auto-port", "9420", "--no-launch"],
     env: { WX_DEVTOOLS_CLI: fakeCli, FAKE_LOGIN: "0" },
   },
   {
     name: "ac2-job-login-expired",
     label: "AC2 job：登录态失效时整条 job 失败",
-    cmd: ["scripts/run-mini-e2e.mjs", "--project", "miniprogram", "--auto-port", "9421", "--no-launch", "--out", "artifacts/login-fail"],
+    cmd: ["scripts/run-mini-e2e.mjs", "--project", "miniprogram", "--auto-port", "9420", "--no-launch", "--out", "artifacts/login-fail"],
     env: { WX_DEVTOOLS_CLI: fakeCli, FAKE_LOGIN: "0", ...baseEnv },
   },
   {

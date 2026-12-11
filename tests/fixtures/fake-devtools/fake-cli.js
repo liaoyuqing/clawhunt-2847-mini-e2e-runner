@@ -11,7 +11,9 @@ if (args.includes("islogin")) {
 }
 
 if (args[0] === "auto") {
-  process.stdout.write(JSON.stringify({ autoPort: 9421, requestedAutoPort: 9421 }) + "\n");
+  const i = args.indexOf("--auto-port");
+  const autoPort = Number(i >= 0 ? args[i + 1] : process.env.WX_AUTO_PORT) || 9420;
+  process.stdout.write(JSON.stringify({ autoPort, requestedAutoPort: autoPort }) + "\n");
   process.stderr.write("√ auto\n");
   process.exit(0);
 }

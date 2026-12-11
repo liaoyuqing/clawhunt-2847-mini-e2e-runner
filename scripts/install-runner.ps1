@@ -21,7 +21,7 @@ param(
   [string]$RunnerName = "$env:COMPUTERNAME-mini-e2e",
   [string]$Labels = "mini-e2e",
   [string]$DevtoolsHome = "",
-  [int]$AutoPort = 9421,
+  [int]$AutoPort = 9420,
   [int]$IdePort = 0,
   [string]$WorkDir = "",
   [string]$RunnerVersion = "2.319.1"

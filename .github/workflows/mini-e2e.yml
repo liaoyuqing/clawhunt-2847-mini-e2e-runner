@@ -24,7 +24,7 @@ jobs:
       MINI_ENV_NAME: test
       MINI_API_BASE: ${{ vars.MINI_API_BASE_TEST }}
       MINI_RUN_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
-      WX_AUTO_PORT: "9421"
+      WX_AUTO_PORT: "9420"
       RUNNER_NAME: ${{ runner.name }}
       RUNNER_LABELS: mini-e2e
     steps:

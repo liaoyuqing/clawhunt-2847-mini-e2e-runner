@@ -1,11 +1,11 @@
 # AC2 job：登录态失效时整条 job 失败
-# 命令：node scripts/run-mini-e2e.mjs --project miniprogram --auto-port 9421 --no-launch --out artifacts/login-fail
-# 时间：2026-12-09T18:37:27.496Z
+# 命令：node scripts/run-mini-e2e.mjs --project miniprogram --auto-port 9420 --no-launch --out artifacts/login-fail
+# 时间：2026-12-11T11:52:38.706Z
 # 工作目录：仓库根
 # -------------------------------
 [preflight] FAIL exit=5 微信开发者工具登录态失效（cli islogin 返回 login=false）
 [preflight] 详情：请重新扫码登录后重跑；{"login":false} | - initialize | √ islogin
-[preflight] {"ok":false,"checkedAt":"2026-12-09T18:37:28.539Z","project":"<repo>\\miniprogram","autoPort":9421,"servicePort":10086,"cli":"<repo>\\tests\\fixtures\\fake-devtools\\fake-cli.bat","launchAttempted":false,"login":false,"code":5,"reason":"微信开发者工具登录态失效（cli islogin 返回 login=false）","detail":"请重新扫码登录后重跑；{\"login\":false} | - initialize | √ islogin","portProbe":"tcp"}
+[preflight] {"ok":false,"checkedAt":"2026-12-11T11:52:38.934Z","project":"<repo>\\miniprogram","autoPort":9420,"servicePort":10086,"cli":"<repo>\\tests\\fixtures\\fake-devtools\\fake-cli.bat","launchAttempted":false,"login":false,"code":5,"reason":"微信开发者工具登录态失效（cli islogin 返回 login=false）","detail":"请重新扫码登录后重跑；{\"login\":false} | - initialize | √ islogin","portProbe":"tcp"}
 [mini-e2e] 门禁失败 exit=5：微信开发者工具登录态失效（cli islogin 返回 login=false）
 
 # exit=5

@@ -8,7 +8,7 @@
 ```powershell
 $env:WX_DEVTOOLS_CLI = "$PWD\tests\fixtures\fake-devtools\fake-cli.bat"
 $env:FAKE_LOGIN = "0"     # 置 1 则返回 login=true
-node scripts/preflight.mjs --project miniprogram --auto-port 9421 --no-launch
+node scripts/preflight.mjs --project miniprogram --auto-port 9420 --no-launch
 ```
 
 它不会启动开发者工具、不写任何端口文件；除这两个子命令外的调用一律退出码 1。

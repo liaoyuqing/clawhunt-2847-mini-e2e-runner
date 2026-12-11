@@ -22,7 +22,7 @@ const flag = (name) => argv.includes(name);
 
 // 项目路径：--project 优先，其次 WX_PROJECT_PATH（CI 变量），默认仓库内的最小演示工程。
 const project = path.resolve(ROOT, opt("--project", process.env.WX_PROJECT_PATH || "miniprogram"));
-const autoPort = opt("--auto-port", process.env.WX_AUTO_PORT || "9421");
+const autoPort = opt("--auto-port", process.env.WX_AUTO_PORT || "9420");
 // 驱动层接缝：--driver=devtools（默认）用真开发者工具；--driver=stub 只替换「启动开发者工具 + automator.connect」，
 // 其余（门禁、注入、Jest 断言、JUnit、失败截图、run-record、summary）全是同一份生产代码。--mock 是它的旧别名。
 const driver = opt("--driver", process.env.MINI_DRIVER || (flag("--mock") ? "stub" : "devtools"));

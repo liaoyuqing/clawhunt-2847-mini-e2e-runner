@@ -2,10 +2,10 @@
   "suite": "mini-e2e",
   "runner": "demo-runner",
   "labels": "mini-e2e",
-  "autoPort": 9421,
+  "autoPort": 9420,
   "project": "miniprogram",
-  "startedAt": "2026-12-09T18:38:27.911Z",
-  "finishedAt": "2026-12-09T18:38:33.645Z",
+  "startedAt": "2026-12-11T11:56:06.783Z",
+  "finishedAt": "2026-12-11T11:56:12.482Z",
   "durationSeconds": 5.7,
   "status": "passed",
   "mode": "offline-stub",
@@ -16,9 +16,9 @@
   "cliVersion": null,
   "gate": {
     "ok": true,
-    "checkedAt": "2026-12-09T18:38:28.011Z",
+    "checkedAt": "2026-12-11T11:56:06.896Z",
     "project": "miniprogram",
-    "autoPort": 9421,
+    "autoPort": 9420,
     "servicePort": 10086,
     "cli": "tests/fixtures/fake-devtools/fake-cli.bat",
     "launchAttempted": false,
@@ -39,8 +39,8 @@
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "time": 3.787,
-    "screenshots": 1
+    "time": 3.765,
+    "screenshots": 0
   },
   "reason": "",
   "evidenceScreenshot": {
