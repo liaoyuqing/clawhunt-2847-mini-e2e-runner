@@ -1,9 +1,9 @@
 # 匿名可读性核对：未登录状态从 codeload 下载公开仓库 tarball，解包后核对文件数与关键文件 sha256
 # 命令：node <核对脚本>  （等价于 curl -L https://codeload.github.com/liaoyuqing/clawhunt-2847-mini-e2e-runner/tar.gz/refs/heads/main | tar xz）
 # URL: https://codeload.github.com/liaoyuqing/clawhunt-2847-mini-e2e-runner/tar.gz/refs/heads/main
-# 时间: 2026-12-09T18:57:49.995Z
+# 时间: 2026-12-17T10:53:59.512Z
 # HTTP 200，解包后文件数 86（根目录 clawhunt-2847-mini-e2e-runner-main/；tarball 字节数随本日志自身内容浮动，不计入核对）
-# 说明：本日志文件自身不参与下文 sha256 比对，其余文件与仓库工作副本逐字节一致
+# 说明：本日志文件自身不参与下文 sha256 比对；本地值取自本次提交导出的干净源码快照（git archive HEAD，LF 行尾），与远端 tar 逐字节比对
 # 文件清单：
 #   .github/workflows/mini-e2e.yml
 #   .github/workflows/mini-nightly-summary.yml
@@ -40,10 +40,10 @@
 #   e2e/jest.negative.config.cjs
 #   e2e/jest.negative.stub.config.cjs
 #   e2e/jest.stub.config.cjs
+#   e2e/mini/01-home.test.js
+#   e2e/mini/02-member.test.js
+#   e2e/mini/03-resources.test.js
 #   e2e/negative/failure-capture.test.js
-#   e2e/specs/01-home.test.js
-#   e2e/specs/02-member.test.js
-#   e2e/specs/03-resources.test.js
 #   miniprogram/app.js
 #   miniprogram/app.json
 #   miniprogram/app.wxss
@@ -92,12 +92,12 @@
 #   tests/fixtures/summary/stale/run-record.json
 #   tests/unit/summary.test.mjs
 # 关键文件 sha256（前 16 位）：
-#   scripts/preflight.mjs                      仓库=b79ea84e1a782e7f tar=b79ea84e1a782e7f ok
-#   scripts/inject-env.mjs                     仓库=3f4f73ec38f5bd04 tar=3f4f73ec38f5bd04 ok
-#   scripts/run-mini-e2e.mjs                   仓库=52e342a2e13bf9c3 tar=52e342a2e13bf9c3 ok
-#   scripts/summary.mjs                        仓库=750a0d1cd1d93cb4 tar=750a0d1cd1d93cb4 ok
-#   .github/workflows/mini-e2e.yml             仓库=39589d9d782e4832 tar=39589d9d782e4832 ok
-#   .github/workflows/mini-nightly-summary.yml 仓库=42beb71a51ec3713 tar=42beb71a51ec3713 ok
-#   README.md                                  仓库=e2caa6d509ae8d54 tar=e2caa6d509ae8d54 ok
-#   docs/evidence/junit.xml                    仓库=a121c3f03571ea38 tar=a121c3f03571ea38 ok
+#   scripts/preflight.mjs                      快照=fd8caf761e582946 tar=fd8caf761e582946 ok
+#   scripts/inject-env.mjs                     快照=653bb39de96e4c93 tar=653bb39de96e4c93 ok
+#   scripts/run-mini-e2e.mjs                   快照=99e13f7ad3a80399 tar=99e13f7ad3a80399 ok
+#   scripts/summary.mjs                        快照=046dd8d96dbaf4f8 tar=046dd8d96dbaf4f8 ok
+#   .github/workflows/mini-e2e.yml             快照=3f505369cc39da33 tar=3f505369cc39da33 ok
+#   .github/workflows/mini-nightly-summary.yml 快照=30d548bfb47d2891 tar=30d548bfb47d2891 ok
+#   README.md                                  快照=35168dbb0d96ddde tar=35168dbb0d96ddde ok
+#   docs/evidence/junit.xml                    快照=8e36424349bdef17 tar=8e36424349bdef17 ok
 # 结论: PASS 匿名可读，文件数一致，关键文件 sha256 全部一致
