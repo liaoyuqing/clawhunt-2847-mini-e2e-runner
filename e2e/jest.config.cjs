@@ -2,7 +2,7 @@
 module.exports = {
   rootDir: "..",
   testEnvironment: "node",
-  testMatch: ["<rootDir>/e2e/specs/**/*.test.js"],
+  testMatch: ["<rootDir>/e2e/mini/**/*.test.js"],
   testTimeout: 60000,
   maxWorkers: 1,
   setupFilesAfterEnv: ["<rootDir>/e2e/helpers/teardown.js"],

@@ -36,7 +36,7 @@ e2e/
   jest.config.cjs      单 worker、jest-junit 输出 artifacts/junit.xml
   jest.stub.config.cjs 离线驱动：moduleNameMapper 把 automator 换成本地替身
   helpers/session.js   自动化会话、页面重试、失败截图
-  specs/               3 个用例文件、9 条用例（首页 / 会员卡 / 资源对接）
+  mini/                3 个用例文件、9 条用例（首页 / 会员卡 / 资源对接）
   negative/            反向对照：故意失败，验证截图与 JUnit 失败记录确实产生
 miniprogram/           演示小程序（微信原生，虚构数据）
 .github/workflows/
@@ -189,20 +189,20 @@ stub 覆盖「页面渲染结果」这一层，不覆盖真机上的端口、登
 
 同一命令只切换驱动时的解析结果见 `docs/checks/mode-detect.log`（`node scripts/mode-detect.mjs`）。
 
-## 7. 实测结果（本机 Windows，Node 20 为 workflow 指定版本；实测机为 v26.13.1）
+## 7. 实测结果（本机 Windows，Node 20 为 workflow 指定版本；实测机为 v22.22.2）
 
 | 项 | 实测值 | 证据 |
 | --- | --- | --- |
 | 门禁 | PASS，服务端口 10086、自动化端口 9420、`login=true` | `docs/checks/preflight-ok.log` |
-| Jest 用例（真机） | 9 条全部通过，0 失败，JUnit time 17.166s | `docs/checks/e2e-run.log`、`docs/evidence/junit.xml` |
-| job 全链路（真机） | exit=0，20.1s，`driver=real`，截图 0（无失败） | `docs/checks/junit-evidence.log` |
+| Jest 用例（真机） | 9 条全部通过，0 失败，JUnit time 14.652s | `docs/checks/e2e-run.log`、`docs/evidence/junit.xml` |
+| job 全链路（真机） | exit=0，17.4s，`driver=real`，截图 0（无失败） | `docs/checks/junit-evidence.log` |
 | 构建注入 | `env.js` 212 字节，页面断言 `apiBase` 与注入值一致 | `docs/checks/e2e-run.log` |
 | 失败截图 | 反向对照 1 条失败 → 生成 58394 字节 PNG + JUnit failure | `docs/checks/negative-failure.log`、`docs/evidence/screenshots/` |
 | 登录态失效 | exit=5，含「登录态」 | `docs/checks/ac2-login-expired.log`、`ac2-job-login-expired.log` |
 | 端口未开启 | exit=4 | `docs/checks/ac2-port-closed.log` |
 | 离线汇总 | `未执行`，exit=2 | `docs/checks/ac3-offline-summary.log` |
 | 汇总单元测试 | 7 通过 0 失败（含 stale+failed / stale+passed / fresh+failed / empty） | `docs/checks/unit-tests.log` |
-| 离线端到端（stub 驱动） | 9 通过 0 失败，JUnit 9 用例 1734 字节，截图 7988 字节 | `docs/checks/offline-e2e.log`、`docs/evidence/offline-pass/` |
+| 离线端到端（stub 驱动） | 9 通过 0 失败，JUnit 9 用例 1727 字节，截图 7988 字节 | `docs/checks/offline-e2e.log`、`docs/evidence/offline-pass/` |
 | 模式区分 | `driver=real/devtoolsSource=env:WX_DEVTOOLS_CLI` 与 `driver=stub/devtoolsSource=stub-driver` 两行解析结果 | `docs/checks/mode-detect.log`、两份 run-record.json |
 
 日志中的本机绝对路径统一脱敏为 `<repo>`，命令行、时间戳与输出其余内容未改。
@@ -210,7 +210,7 @@ stub 覆盖「页面渲染结果」这一层，不覆盖真机上的端口、登
 ## 8. 换到真实小程序
 
 1. `--project`（或环境变量 `WX_PROJECT_PATH`）指向真实小程序目录（含 `project.config.json`，appid 用真实项目自己的）；
-2. `e2e/specs/` 用例按页面元素改写，保留 `step()` 包裹以获得失败截图；
+2. `e2e/mini/` 用例按页面元素改写，保留 `step()` 包裹以获得失败截图；
 3. 真实小程序的接口地址同样只从 `MINI_API_BASE` 注入，业务代码读 `getApp().globalData.env.apiBase`；
 4. 打包体积/小程序 appid 差异不影响本链路（appid 写在 `miniprogram/project.config.json`）。
 
